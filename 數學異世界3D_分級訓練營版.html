@@ -1,0 +1,925 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#182b45"><title>數學異世界｜怎樣解題 RPG</title><style>
+:root{--bg:#101e32;--surface:#1c304a;--line:#3a5271;--ink:#f5f0e1;--muted:#b8c8dc;--gold:#f5cf82;--accent:#79d2ad;--paper:#fffdf7;--paperink:#263b54;--radius:16px}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 12% 0%,#2b4664 0,transparent 45%),radial-gradient(ellipse at 96% 3%,#43385c 0,transparent 37%),var(--bg);font:17px/1.6 var(--pen);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #526d8c;background:#263e5c;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700;min-height:46px;line-height:1.35}button:hover{border-color:var(--gold);background:#314b6c}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #f5cf82;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:#e9bd65;color:#28344b;border:1px solid #f8d895;font-weight:800;box-shadow:0 3px 0 #aa884b}.primary:hover{background:#f9d98f;color:#26334a}.wide{width:100%}[hidden]{display:none!important}.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:18px clamp(16px,4vw,54px);background:#12233cda;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.brand-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#efc978;color:#263e58;font-size:31px}.brand small{color:#c4d3e4;font-size:13px;letter-spacing:.05em}.brand h1{font-size:clamp(21px,3vw,30px);margin:0;line-height:1.4;color:#fff0c5;letter-spacing:.04em}.brand h1 span{font-size:14px;font-weight:500;color:#c1d5e8;margin-left:8px}.top nav{display:flex;gap:8px;flex-wrap:wrap}.top nav button{font-size:15px}main{max-width:1240px;margin:auto;padding:26px clamp(12px,3vw,40px) 40px}footer{padding:18px;text-align:center;font-size:13px;color:#b2c3d7;border-top:1px solid #344b66}.intro{position:relative;overflow:hidden;padding:35px clamp(20px,5vw,55px);border:1px solid #55708c;border-radius:22px;background:linear-gradient(110deg,#253e60,#334763 60%,#4c4367);margin-bottom:24px}.intro h2{font-size:clamp(30px,5vw,48px);margin:8px 0;color:#ffe2a0;line-height:1.3}.intro p{max-width:600px;font-size:18px;color:#e0e8ef;margin:0 0 12px}.eyebrow{font-size:14px;letter-spacing:.13em;color:#f1cc82;font-weight:800}.intro-art{display:flex;max-width:500px;align-items:center;margin-top:18px;gap:3px}.intro-art svg{flex:1;min-width:0;max-height:100px;background:#8da7bd33;border-radius:8px}.panel{background:#1c304a;border:1px solid #425c79;border-radius:18px;padding:clamp(15px,3vw,27px);box-shadow:0 6px 18px #0c152d44}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.section-heading h2,.create-title{margin:0 0 16px;font-size:23px}.section-heading span,.muted{color:var(--muted);font-size:15px}.create-title{margin-top:18px}.role-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.role-card{display:grid;justify-items:center;gap:8px;position:relative;cursor:pointer;background:#263d59;border:2px solid transparent;border-radius:14px;padding:16px 8px;text-align:center;min-width:0}.role-card:has(input:checked){border-color:#f4cf85;background:#334a68;box-shadow:0 0 0 2px #f0c67628}.role-card input{position:absolute;top:9px;left:9px;width:18px;height:18px;accent-color:#e8bf71}.role-card strong{font-size:18px;color:#f9e7b8}.role-card small{font-size:14px;color:#c7d5e6}.avatar{width:65px;height:67px;flex:none}.avatar.large{width:94px;height:97px}.name-label{display:grid;gap:7px;margin:16px 0;color:#c8d7e7;font-weight:600}.name-label input,.checkRow input,.micro-field input,.micro-field select{background:white;color:#243955;border:1px solid #a1b6cf;border-radius:9px;padding:11px 13px;min-width:0;min-height:47px;font:inherit}.name-label input{max-width:420px}.profile-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.profile-card{display:flex;gap:10px;align-items:center;text-align:left}.profile-card>span{display:grid;flex:1;min-width:0;overflow-wrap:anywhere}.profile-card small{font-size:13px;color:#bdd0e5}.profile-card b{font-size:13px;color:#f2cf88}.hud{display:grid;grid-template-columns:1.2fr auto 1fr;align-items:center;gap:16px;background:linear-gradient(100deg,#243b58,#1e334e);border:1px solid #577191;border-radius:16px;padding:15px 20px;margin-bottom:23px}.hero-id{display:flex;align-items:center;gap:10px;min-width:0}.hero-id h2{margin:0;font-size:22px;line-height:1.4;overflow-wrap:anywhere}.hero-id small{color:#bdd0df}.rank{color:#f5d38e;font-size:14px}.hud-stat{display:flex;gap:6px;align-items:center;color:#f7d47f}.hud-stat .star{font-size:27px}.hud-stat strong{font-size:27px}.hud-stat small{font-size:17px}.xp{display:grid;gap:5px;min-width:0}.xp>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#d3e0ea}.xp small{font-size:14px;color:#bfd0df}.meter{height:10px;background:#101f35;border-radius:15px;overflow:hidden;border:1px solid #45637e}.meter i{display:block;height:100%;background:linear-gradient(90deg,#83d5b1,#f0cf82);border-radius:10px;transition:width .3s}.map-header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px 0 20px;flex-wrap:wrap}.map-header h2{font-size:34px;margin:0;color:#ffe5a8}.map-header p{margin:0;color:#c9d7e7}.world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.world-card{padding:0;text-align:left;overflow:hidden;background:#233b57;border:1px solid #567092;border-radius:17px;box-shadow:0 4px 0 #101e32;position:relative;display:grid}.world-card:hover{border-color:var(--world);background:#2e4666;transform:translateY(-1px)}.world-art{position:relative;display:grid;place-items:center;background:linear-gradient(145deg,var(--world),#9ab4cf);height:146px;overflow:hidden}.world-art svg{width:100%;height:100%;max-width:260px}.world-label{position:absolute;top:10px;left:10px;background:#122340d9;color:#ffedbf;font-size:13px;border-radius:20px;padding:4px 9px}.world-body{padding:14px}.world-sub{font-size:14px;color:#c1d5e7}.world-body h3{margin:3px 0 12px;font-size:23px;color:#fff0c5}.world-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}.world-progress b{font-size:14px;color:#d7e8ef}.world-banner{display:flex;align-items:center;gap:20px;padding:20px;border:1px solid var(--world);background:linear-gradient(115deg,#2b425f,#253955);border-radius:15px;margin-bottom:15px}.world-banner svg{width:150px;max-height:100px;background:var(--world);border-radius:12px}.world-banner h2{margin:0;font-size:31px;color:#ffe1a1}.world-banner p{margin:0;color:#c4d5e7}.world-banner small,.world-banner b{color:#cddce9}.crumb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:#c6d5e4;font-size:15px}.quest-list{display:grid;gap:10px}.quest-item{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;text-align:left;gap:13px;padding:12px 16px;border:1px solid #496585;background:#263f5c}.quest-item>span:nth-child(2){display:grid;gap:4px}.quest-item small{font-size:14px;font-weight:400;color:#bdd0e5}.quest-num{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#1b2e48;color:#f1cb80;font-weight:800}.quest-item.cleared{border-color:#70b698}.quest-status{font-size:14px;background:#192d46;color:#c9def0;border-radius:20px;padding:6px 10px}.quest-item.cleared .quest-status{background:#335e58;color:#b9efd4}.battle{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:start}.companion{position:sticky;top:10px;display:grid;justify-items:center;background:linear-gradient(#304a69,#20364f);padding:18px 12px;border-radius:16px;border:1px solid #4a6585;text-align:center}.companion h3{margin:5px 0;color:#f7dfae;overflow-wrap:anywhere}.companion small{color:#c5d7e5}.speech{margin:16px 0;background:#f6ecca;color:#38435a;padding:12px;border-radius:9px;font-size:15px}.battle-badge{font-size:14px;color:#f5d591}.quest-panel{min-width:0;background:var(--paper);color:var(--paperink);border:2px solid #b4c9d7;border-radius:18px;padding:clamp(14px,3vw,27px);box-shadow:0 4px 0 #3a5366}.quest-top{display:flex;gap:7px;flex-wrap:wrap}.tag{border-radius:20px;background:#e2edf4;padding:4px 10px;color:#375c78;font-size:14px;font-weight:650}.quest-panel h2{font-size:clamp(23px,3vw,32px);margin:9px 0;color:#243b56}.question-text{font-size:clamp(19px,2vw,23px);line-height:1.8;white-space:pre-line}.concept{font-size:15px;color:#3e5874;padding:9px 12px;background:#e8f0fa;border-left:4px solid #6e9fc7;border-radius:5px}.quest-panel button:not(.primary){background:#e4eff8;color:#304f6c;border:1px solid #abc5d9}.quest-panel button:not(.primary):hover{background:#d8e7f5}.hint-btn{width:100%;margin:12px 0;font-size:18px;background:#eae1fa!important;border-color:#b9a7d9!important;color:#514478!important}.initial-diagram,.guideVisual{border:1px solid #c5d6e1;border-radius:12px;background:white;padding:12px;margin:15px 0}.guide-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.guide-stages button{display:flex;gap:5px;align-items:center;justify-content:center;font-size:15px;padding:8px 3px}.guide-stages b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fdf6de;color:#7b5b2c}.guide-stages button.selected{background:#d7caee;border:2px solid #8c71b9}.guide-stages button.passed{background:#d5efdf;color:#256b49;border-color:#7abb94}.guide-stages button.passed b{background:#b9dfc1}.guideClue{background:#f5e8f3;border:1px solid #e1bbd1;border-left:4px solid #cc81a1;border-radius:6px;padding:13px}.guideClue strong{font-size:21px}.guideClue p{margin:5px 0}.motion-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.motion-controls button{font-size:15px}.motion-controls .muted{flex-basis:100%;font-size:13px;color:#62748a}.gv-legend,.gv-chips{display:flex;gap:6px;flex-wrap:wrap}.gv-chip{display:inline-block;border-radius:7px;padding:5px 9px;font-weight:650;font-size:15px;border:1px solid currentColor}.gv-blue{background:#e8f1f8;color:#235c88}.gv-orange{background:#fff0dc;color:#985013}.gv-green{background:#e8f2e9;color:#285f45}.gv-art{padding:10px;background:#fff;border-radius:8px;margin-top:10px}.gv-art svg{display:block;width:100%;height:auto;max-height:360px;max-width:720px;margin:auto;overflow:visible}.gv-group{padding:10px;display:grid;gap:6px}.gv-operator{color:#985013;font-weight:800}.gv-caption{font-size:16px;color:#465d73;margin:8px 0}.gv-formula{background:#e7f2e5;padding:10px;border-radius:8px;color:#285f45}.gv-formula p{white-space:pre-line;margin:4px 0}.gv-verify{padding:8px;border-top:1px dashed #abc1d1}.gv-verify-flow{display:flex;gap:8px;flex-wrap:wrap}.micro-card{background:#edf6ff;border:1px solid #bbd3e9;border-radius:12px;padding:14px;margin:16px 0}.micro-kicker{font-size:13px;color:#457294}.micro-heading h3{font-size:22px;margin:3px 0}.micro-heading p{margin:0 0 8px}.micro-field{display:grid;gap:6px;margin:10px 0;font-weight:650}.micro-field input,.micro-field select{width:min(100%,350px)}.micro-feedback{margin:9px 0;padding:9px;border-radius:8px}.micro-feedback:empty{display:none}.micro-success,.success{background:#e3f4e8;color:#276848;padding:10px;border:1px solid #a4d3b1;border-radius:8px}.micro-retry,.retry{background:#fff1db;color:#855524;padding:10px;border:1px solid #e2c08f;border-radius:8px}.answer-form{margin:19px 0 7px;border-top:1px solid #d1dde7;padding-top:13px}.answer-form label{font-weight:800;display:block;margin-bottom:8px}.checkRow{display:flex;gap:7px}.checkRow input{flex:1;min-width:0}.checkRow button{flex:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.solution{background:#e8f3e6;color:#285b41;padding:12px;white-space:pre-line;border-radius:8px}.reward{background:linear-gradient(110deg,#fff1c5,#f7d8e7);border:2px solid #deb569;border-radius:12px;padding:12px;margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#755222}.reward>span{font-size:36px;color:#bd8721}.reward>div{flex:1;min-width:130px}.reward p{margin:2px 0}.stats-line{color:#62758b}.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.book-grid details{border-top:1px solid #4b627e;padding:12px 0}.book-grid summary{cursor:pointer;font-weight:700;color:#ffe4ad}.book-grid .panel h3{margin-top:0;color:#f6d08a}
+@media(max-width:900px){.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.battle{grid-template-columns:1fr}.companion{position:static;grid-template-columns:64px 1fr;justify-items:start;text-align:left;gap:5px 10px;padding:10px}.companion .avatar{grid-row:1/3;width:60px;height:62px}.companion h3{margin:0}.companion .speech{grid-column:1/-1;margin:0;width:100%}.battle-badge{display:none}.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding:12px 10px 25px}.top{padding:12px}.brand h1 span{display:block;margin:0}.top nav{width:100%}.top nav button{flex:1;font-size:14px;padding:6px}.role-card .avatar{width:74px;height:76px}.profile-list{grid-template-columns:1fr}.hud{grid-template-columns:1fr auto;padding:10px;gap:8px}.xp{grid-column:1/-1}.hero-id .avatar{width:45px;height:47px}.hero-id h2{font-size:19px}.hud-stat strong{font-size:22px}.world-grid{gap:9px}.world-art{height:104px}.world-body{padding:10px}.world-body h3{font-size:18px}.world-sub{font-size:12px}.world-banner{padding:12px;gap:10px}.world-banner svg{width:90px}.world-banner h2{font-size:23px}.quest-item{padding:10px;grid-template-columns:35px minmax(0,1fr) auto;gap:7px}.quest-num{width:34px;height:34px}.quest-status{font-size:12px;padding:4px}.quest-item small{font-size:12px}.guide-stages{grid-template-columns:repeat(2,1fr)}.book-grid{grid-template-columns:1fr}.checkRow button{padding:8px}.quest-panel{padding:13px}.gv-art{padding:3px}.intro h2{font-size:31px}.intro p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.retry-tip{border:2px solid #c46683;background:#fff0f4;color:#81354e;border-radius:10px;padding:13px 16px;margin:10px 0 16px;line-height:1.65}
+.retry-tip strong{display:block;font-size:20px}.retry-tip p{margin:4px 0 0;font-size:17px}
+.retry-group{outline:3px dashed #b64664;outline-offset:2px;background:#fff2f5!important;border-radius:7px;margin:6px 0;padding:10px}
+.needs-retry input,.needs-retry select{border:2px solid #b64664;background:#fff7f9}
+.retry-field-note{font-size:15px;color:#81354e}
+.retry-outline{vector-effect:non-scaling-stroke}
+.storage-warning{background:#704827;color:#fff1c8;padding:10px;border-radius:8px}.reward button:not(.primary){flex-shrink:0}
+@media(max-width:350px){.world-grid{grid-template-columns:1fr}.question-text{font-size:19px}.checkRow{flex-wrap:wrap}.checkRow input{flex-basis:100%}.checkRow button{width:100%}.top nav button{font-size:13px}}
+
+/* Fifth assessment step: concept notebook */
+.guide-stages{grid-template-columns:repeat(5,minmax(0,1fr))}
+.summary-card{padding:20px;background:#edf6f5;color:#233d4e;border:1px solid #acd5c9;border-radius:16px;margin:14px 0}
+.summary-kicker{font-size:13px;letter-spacing:.08em;color:#316c68;font-weight:700}
+.summary-card h3{font-size:23px;margin:4px 0 14px}
+.summary-item{margin:10px 0;padding:13px 15px;border-radius:10px;background:#fff;border-left:4px solid #67a9bc;overflow-wrap:anywhere}
+.summary-item p{margin:5px 0}.summary-item b{color:#254d62}.summary-trap{border-left-color:#d88b57;background:#fff5e9}.summary-trap b{color:#8b4821}
+.summary-item summary{cursor:pointer;font-weight:700;color:#254d62}.summary-diagram{overflow:hidden;margin-top:8px}.summary-diagram svg{max-width:100%;height:auto}.summary-reminder{font-weight:700;color:#316c68;margin-bottom:0}
+@media(max-width:580px){.guide-stages{grid-template-columns:repeat(3,minmax(0,1fr))}.summary-card{padding:12px}}
+
+
+/* Pen-style traditional Chinese, including native controls and SVG labels. */
+:root{--pen:"Iansui","芫荽","DFKai-SB","標楷體","BiauKai","Kaiti TC","KaiTi","Noto Serif TC","Noto Serif CJK TC",serif}
+body,button,input,select,textarea,svg text{font-family:var(--pen)}
+.summary-points{margin:10px 0 2px;padding-left:1.35em;display:grid;gap:8px;line-height:1.65}
+.summary-points li{padding:5px 4px}
+.summary-red{color:#b4232a;font-weight:750}
+.summary-points li::marker{color:#b4232a}
+.summary-matched{background:#fff0ef;border-radius:7px;outline:1px solid #f1c0c0}
+.summary-this{font-size:.82em;color:#8d1922;border:1px solid #e4a4a8;border-radius:4px;padding:1px 5px;font-weight:700;white-space:nowrap}
+
+.training-guide{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 18px;border:1px solid #536e8e;border-radius:12px;background:#203650;margin:14px 0 22px;color:#ffe1a0}
+.training-guide small{flex-basis:100%;color:#c3d1e3}
+.training-group{margin:16px 0;padding:18px;border:1px solid #536e8e;background:#1c304a;border-radius:16px}
+.training-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:#c6d9ef}
+.training-heading h3{font-size:22px;margin:3px 0;color:#ffdf99}
+.training-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.training-item{display:grid;gap:5px;justify-items:start;text-align:left;min-height:99px;background:#304b66;padding:12px}
+.training-item.cleared{border-color:#79d2ad;background:#234c48}.training-status{font-size:14px;color:#c2d3e4}
+.difficulty-stars{color:#ffd56e;font-size:20px;letter-spacing:2px;font-weight:bold}.difficulty-empty{color:#a4b3c5}
+.quest-panel .difficulty-stars{color:#986007}.quest-panel .difficulty-empty{color:#8b9299}
+@media(max-width:600px){.training-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-group{padding:12px}}
+
+</style><style>
+/* Spatial fantasy presentation. Mathematics and controls remain readable HTML. */
+.scene3d{position:relative;display:block;overflow:hidden;isolation:isolate}.scene3d canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.scene3d:not(.rendered) canvas{visibility:hidden}.scene3d.rendered .scene-fallback{display:none!important}.scene-fallback{width:100%;height:100%}
+body{background:radial-gradient(ellipse at 15% 7%,#314c76 0,transparent 46%),radial-gradient(ellipse at 88% 8%,#554572 0,transparent 42%),linear-gradient(145deg,#162c46,#0c1d32 75%);background-attachment:fixed}
+.top{box-shadow:0 8px 22px #07132766;border-bottom:1px solid #537194}.top #motion3dToggle{font-size:14px;background:#1c3758;border-color:#7294b0;color:#d9ecf8}
+.brand-icon{background:linear-gradient(135deg,#ffefac,#e0a73f);box-shadow:inset 0 2px 3px #fff9d0,0 6px 0 #956b2e,0 8px 14px #07132780}
+.panel,.hud,.world-banner,.companion{box-shadow:0 5px 0 #0b182c,0 12px 30px #07132755;border-color:#57779b}
+.intro{background:radial-gradient(ellipse at 83% 55%,#9cc6eb55,transparent 58%),linear-gradient(125deg,#224367,#4c496f);border-radius:24px;box-shadow:0 6px 0 #0d203a,0 16px 35px #091a3355}.intro h2{text-shadow:0 3px #253751}.intro-art{max-width:630px;gap:10px}.intro-art .landscape{flex:1;min-width:0;height:116px;border-radius:14px;background:linear-gradient(140deg,#cce7f1,#8eafd2);border:1px solid #d6ebf266;box-shadow:0 4px 0 #233a60;max-height:none}
+.role-card{background:radial-gradient(ellipse at 50% 23%,#58769a99,transparent 65%),linear-gradient(150deg,#304e71,#192e49);box-shadow:0 5px 0 #111f32,0 9px 18px #0c192d55}
+.role-card:has(input:checked){background:radial-gradient(ellipse at 50% 30%,#b8dcf17a,transparent 70%),linear-gradient(145deg,#486a8e,#293e62);box-shadow:0 5px 0 #aa8542,0 0 12px #eac76b50}
+.avatar.scene3d{background:radial-gradient(ellipse at 50% 25%,#b2d0ec55,transparent 70%);border-radius:13px}
+.role-card .avatar.large{width:min(100%,156px);height:158px;background:radial-gradient(ellipse at 50% 45%,#a9cce94d,transparent 69%);overflow:visible}.role-card .avatar.large canvas{filter:drop-shadow(0 5px 7px #0c152b55)}
+.profile-card,.hero-id{min-width:0}.profile-card .avatar{width:68px;height:70px}
+.world-overview{border:1px solid #52799e;border-radius:18px;overflow:hidden;background:#1b3552;margin-bottom:24px;box-shadow:0 6px 0 #10243c,0 13px 25px #0a172b66}
+.world-overview-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 16px;background:linear-gradient(120deg,#385779,#223b59);flex-wrap:wrap}.world-overview-top strong{display:block;color:#ffe4a4;font-size:20px}.world-overview-top small{display:block;color:#c9ddec;font-size:14px}.camera-controls{display:flex;gap:8px;flex-wrap:wrap}.camera-controls button{font-size:14px}
+.map-3d{height:clamp(260px,41vw,465px);background:#1d3d61}.map-3d .scene-fallback{display:grid;place-items:center;padding:16px;color:#d5e6ef}
+.world-art{height:178px;background:radial-gradient(ellipse at 52% 38%,#fff9debb,transparent 80%),linear-gradient(145deg,var(--world),#7d9cb8);border-bottom:1px solid #d4e6e566}.world-art .landscape{width:100%;height:100%;max-width:350px}.world-card{border:1px solid #6084a6;border-radius:18px;box-shadow:0 6px 0 #0d1f35,0 10px 24px #08172d77;transition:transform .18s,box-shadow .18s}.world-card:hover{transform:translateY(-3px);box-shadow:0 9px 0 #0d1f35,0 12px 28px #071327}
+.world-banner .landscape{width:180px;height:130px;flex:none;background:linear-gradient(145deg,var(--world),#7899b4);border-radius:12px;border:1px solid #abc5d7}.world-label{box-shadow:0 2px 0 #0d233b}
+.companion-scene{width:100%;height:175px;position:relative;isolation:isolate;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#8baac7,#496985);border:1px solid #82a5bb}.companion-scene>.landscape{position:absolute;inset:0;width:100%;height:130px;opacity:.9}.companion-scene>.avatar.large{position:absolute;width:130px;height:142px;left:50%;bottom:2px;transform:translateX(-50%);background:none;filter:drop-shadow(0 4px 7px #10243b88)}
+.quest-panel{border-color:#a9bfd4;box-shadow:0 6px 0 #54708b,0 14px 30px #08162a55}
+.primary{box-shadow:inset 0 1px 1px #fff5bf,0 4px 0 #a27b36,0 6px 12px #07182c25;background:linear-gradient(160deg,#f8dda1,#dfac56)}.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #a27b36}
+@media(max-width:900px){.companion .companion-scene{grid-row:1/3;width:76px;height:76px}.companion-scene>.landscape{height:67px}.companion .companion-scene .avatar.large{height:74px;width:70px}.companion{grid-template-columns:76px 1fr}.role-card .avatar.large{height:125px;width:125px}}
+@media(max-width:520px){.top #motion3dToggle{width:100%}.intro-art .landscape{height:82px}.role-card .avatar.large{width:88px;height:98px}.world-art{height:125px}.world-banner .landscape{width:95px;height:85px}.map-3d{height:265px}.world-overview-top small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.world-card{transition:none!important}}
+.map-3d canvas{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.map-3d canvas.dragging{cursor:grabbing}.top #soundToggle{font-size:14px;background:#263f60;border-color:#7899b4;color:#e4f0f8;min-width:132px}.top #soundToggle[aria-pressed="true"]{background:#245546;color:#d7f9e4;border-color:#83bda1}
+@media(max-width:520px){.top #motion3dToggle,.top #soundToggle{width:auto;flex:1;min-width:115px}}
+
+.map-3d{position:relative}
+.map-island-controls{position:absolute;inset:0;pointer-events:none}
+.map-island-controls button{position:absolute;transform:translateX(-50%);pointer-events:auto;white-space:nowrap;font-size:clamp(12px,1.25vw,15px);min-height:27px;padding:3px 7px;border:1px solid #e9c77e;background:#152943ed;color:#fff3d0;border-radius:5px;line-height:1.3;box-shadow:0 2px 5px #12203380}
+.map-island-controls button:hover,.map-island-controls button:focus-visible{background:#f4d68a;color:#20324b}
+.map-3d:not(.rendered) .map-island-controls{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:10px;inset:auto}
+.map-3d:not(.rendered) .map-island-controls button{position:static;transform:none}
+
+</style></head><body>
+<header class="top"><div class="brand"><span class="brand-icon">✦</span><div><small>六年級數學 · 第八單元</small><h1>數學異世界 <span>怎樣解題 RPG · 3D 版</span></h1></div></div><nav id="nav" hidden><button id="mapNav">🗺 世界地圖</button><button id="bookNav">📖 智慧圖鑑</button><button id="switchNav">👤 切換角色</button></nav><button id="motion3dToggle" aria-pressed="true">3D 動畫：開啟</button><button id="soundToggle" aria-pressed="false">🔇 音效：關閉</button><button id="musicToggle" aria-pressed="false">🎵 音樂：關閉</button></header>
+<main id="screen" aria-live="off"></main><footer>數學異世界 · 自主學習冒險 · 不限時、不扣分，自在闖關。<br>本機存檔，不收集真實姓名，也不同步至其他裝置。</footer>
+<script>
+const QUESTIONS = [{"sec": "導入", "page": "117", "title": "蛋糕上的草莓", "question": "圓形蛋糕上沿著一圈擺了 8 顆草莓，草莓之間共有幾個間隔？", "hint": "從一顆草莓出發，沿圓周走回原點。", "steps": "每顆草莓到下一顆都形成一個間隔，最後一顆也與第一顆相連。", "answer": "8 個間隔。", "visual": "circle,8,🍓"}, {"sec": "8-1", "page": "118", "title": "1① 髮圈花朵", "question": "在圓形髮圈上分別擺 3、4、5、6 朵花，各有幾個間隔？請觀察花數與間隔數的關係。", "hint": "最後一朵花到第一朵花也算一個間隔嗎？", "steps": "沿圓周逐段數；3、4、5、6 朵依序形成 3、4、5、6 個間隔。", "answer": "封閉圖形：花朵數＝間隔數。", "visual": "circle,3,🌸,6"}, {"sec": "8-1", "page": "118", "title": "1② 剪開髮圈", "question": "從 6 朵花的髮圈沿著一朵花旁剪開，變成一端有花、另一端沒有花。觀察數量關係。", "hint": "剪開不會增加或減少原來的花朵。", "steps": "直線上共有 6 個間隔，只有一端有花，因此花數仍是 6。", "answer": "花朵數＝間隔數＝6。", "visual": "line,6,one,🌸"}, {"sec": "8-1", "page": "118", "title": "1③ 一端加花", "question": "在上一題沒有花的一端再加一朵花。花朵與間隔有何關係？", "hint": "間隔有沒有因為加花而增加？", "steps": "6 個間隔的兩端都放花，花朵數為 6＋1。", "answer": "7 朵；花朵數＝間隔數＋1。", "visual": "line,6,both,🌸"}, {"sec": "8-1", "page": "118", "title": "1④ 移除兩端", "question": "把上題髮圈兩端的花都拿走，花朵數與間隔數有何關係？", "hint": "間隔仍然有 6 個，少了兩端的花。", "steps": "7－2＝5；或 6－1＝5。", "answer": "5 朵；花朵數＝間隔數－1。", "visual": "line,6,none,🌸"}, {"sec": "8-1", "page": "119", "title": "2① 橋上路燈（一端）", "question": "橋長 80 公尺，每隔 20 公尺設一盞路燈，起點不設、終點設，共需幾盞？", "hint": "先求間隔數，再看兩端的條件。", "steps": "80÷20＝4（個間隔）；只有一端設燈，燈數等於間隔數。", "answer": "4 盞。", "visual": "line,4,one,💡"}, {"sec": "8-1", "page": "119", "title": "2② 橋上路燈（兩端）", "question": "橋長 80 公尺，每隔 20 公尺設路燈，兩端都設，共需幾盞？", "hint": "四個間隔有幾個端點？", "steps": "80÷20＝4；4＋1＝5。", "answer": "5 盞。", "visual": "line,4,both,💡"}, {"sec": "8-1", "page": "119", "title": "2③ 橋上路燈（不含兩端）", "question": "橋長 80 公尺，每隔 20 公尺設路燈，兩端都不設，共需幾盞？", "hint": "只數中間的點。", "steps": "80÷20＝4；4－1＝3。", "answer": "3 盞。", "visual": "line,4,none,💡"}, {"sec": "8-1", "page": "119", "title": "3 圓形生日蛋糕", "question": "蛋糕周長 30 公分，沿圓周每隔 6 公分擠一朵奶油花，需要幾朵？", "hint": "圓形是封閉圖形，間隔數和花數如何？", "steps": "30÷6＝5 個間隔；封閉一圈不多加一朵。", "answer": "5 朵。", "visual": "circle,5,🌼"}, {"sec": "8-1", "page": "120", "title": "4 池塘安全告示牌", "question": "圓形池塘周長 1080 公尺，等距設置 20 個告示牌，兩牌相隔幾公尺？", "hint": "一圈 20 個告示牌有多少間隔？", "steps": "20 個間隔；1080÷20＝54。", "answer": "54 公尺。", "visual": "circle,20,🪧"}, {"sec": "8-1", "page": "120", "title": "5 卡丁車跑道", "question": "封閉跑道長 700 公尺，沿跑道等距立 25 個指標牌，間隔長多少？", "hint": "封閉圖形的間隔數等於牌數。", "steps": "700÷25＝28。", "answer": "28 公尺。", "visual": "circle,25,🚩"}, {"sec": "8-1", "page": "121", "title": "6 窗簾掛鉤", "question": "長 300 公分的軌道上放 16 個掛鉤，兩端都放，等距排列，間隔長是多少？", "hint": "16 個點之間有幾個空隙？", "steps": "16－1＝15 個間隔；300÷15＝20。", "answer": "20 公分。", "visual": "line,15,both,●"}, {"sec": "8-1", "page": "121", "title": "練習① 走廊盆花", "question": "80 公尺走廊放 16 盆花，起點不放、終點放，等距排列，兩盆相隔幾公尺？", "hint": "只有一端放花，間隔數等於盆數。", "steps": "80÷16＝5。", "answer": "5 公尺。", "visual": "line,16,one,🪴"}, {"sec": "8-1", "page": "121", "title": "練習② 緞帶鈕扣", "question": "長 104 公分的緞帶等距縫 7 顆鈕扣，兩端都不縫，每隔幾公分縫一顆？", "hint": "兩端不縫，間隔比鈕扣多 1。", "steps": "7＋1＝8；104÷8＝13。", "answer": "13 公分。", "visual": "line,8,none,🔘"}, {"sec": "8-1", "page": "122", "title": "7 玩具博覽會旗子", "question": "走道一邊插 20 枝旗子，間隔 80 公分。第 6 枝到第 16 枝的總間隔長是多少？", "hint": "先算 16－6，而不是數旗子總數。", "steps": "16－6＝10 個間隔；80×10＝800。", "answer": "800 公分。", "visual": "range,6,16,🚩"}, {"sec": "8-1", "page": "122", "title": "練習① 繩結", "question": "繩子有 15 個繩結，相鄰間隔 12 公分，第 7 個到第 13 個總間隔長多少？", "hint": "用後面的編號減前面的編號。", "steps": "13－7＝6；12×6＝72。", "answer": "72 公分。", "visual": "range,7,13,●"}, {"sec": "8-1", "page": "122", "title": "練習② 圓形花圃", "question": "花圃外圍種 30 棵日日春，間隔 50 公分，沿編號由第 10 棵到第 30 棵總間隔長多少？", "hint": "沿題目指定的編號方向數，不繞回第 1 棵。", "steps": "30－10＝20；50×20＝1000。", "answer": "1000 公分。", "visual": "range,10,30,🌸"}, {"sec": "8-2", "page": "123", "title": "1①(1) 火車裝飾循環", "question": "火車裝飾依序是綠色正三角形、橘色圓形、藍色倒三角形，再重複。幾個圖案為一組？", "hint": "找出第一次完整重複的地方。", "steps": "第一組是 1、2、3；第 4 個回到第一個圖案。", "answer": "3 個一組。", "visual": "pattern"}, {"sec": "8-2", "page": "123", "title": "1①(2) 第 25 個圖案", "question": "同一組圖案重複排列，第 25 個圖案是哪一種？", "hint": "25÷3 的餘數代表組內哪個順序？", "steps": "25÷3＝8…1；8 組完整圖案後，下一組第 1 個。", "answer": "綠色正三角形（餘 1）。", "visual": "pattern"}, {"sec": "8-2", "page": "123", "title": "1②(1) 填火車座號", "question": "車廂每排 4 座，從左到右是 1、3、走道、4、2；每往下一排增加 4。第 6 排座號是什麼？", "hint": "第 5 排是 17、19、20、18，各加 4。", "steps": "17＋4＝21；19＋4＝23；20＋4＝24；18＋4＝22。", "answer": "由左到右：21、23、走道、24、22。", "visual": "train,24"}, {"sec": "8-2", "page": "123", "title": "1②(2) 27 號座位", "question": "媽媽的車票為 27 號，她在第幾排？靠窗還是靠走道？", "hint": "每橫排 4 個座位；餘數是組內號碼順序，不是由左到右的位置。", "steps": "27÷4＝6…3；6＋1＝7。餘 3 對應第一排 3 號，為單號靠走道。所有單號靠走道都為 4 的倍數加 3。", "answer": "第 7 排，靠走道。", "visual": "train,27"}, {"sec": "8-2", "page": "124", "title": "2① 相連正方形表格", "question": "用棉花棒排 1～7 個相連正方形，完成棉花棒數量表。", "hint": "第一個用 4 根，以後每添一個共用一邊。", "steps": "依序加 3；4、7、10、13、16、19、22。", "answer": "每增加 1 個正方形，增加 3 根。", "visual": "sticks,3"}, {"sec": "8-2", "page": "124", "title": "2② 相連正方形算式", "question": "用兩種方式表示正方形個數和棉花棒數的關係，並完成 1～5 個的算式。", "hint": "方法一：第一個 4 根；方法二：先放一根，再每組加 3 根。", "steps": "方法一：4＋3×（個數－1）；方法二：1＋3×個數。4 個：13 根；5 個：16 根。", "answer": "兩式都等於 3×個數＋1。", "visual": "sticks,5"}, {"sec": "8-2", "page": "124", "title": "2③ 排 20 個正方形", "question": "排 20 個連續相連的正方形要幾根棉花棒？", "hint": "第一個 4 根，其他 19 個各加 3 根。", "steps": "4＋3×19＝61；或 1＋3×20＝61。", "answer": "61 根。", "visual": "sticks,20"}, {"sec": "8-2", "page": "125", "title": "3① 空心正方形花片", "question": "每邊 3、4、5 個花片的空心正方形，各需要幾個？請用兩種方法說明。", "hint": "四個角會被相鄰兩邊重複計算。", "steps": "方法一：每邊×4－4；方法二：（每邊－1）×4。依序 8、12、16。", "answer": "8、12、16 個；每邊多 1 個，總數增加 4。", "visual": "hollow,3,5,🌸"}, {"sec": "8-2", "page": "125", "title": "3② 每邊 30 個花片", "question": "排成每邊 30 個花片的空心正方形，需要多少花片？", "hint": "30×4 會把四角各多算一次。", "steps": "30×4－4＝116；或（30－1）×4＝116。", "answer": "116 個。", "visual": "hollow,30,30,🌸"}, {"sec": "8-2", "page": "125", "title": "思考帽 空心正三角形", "question": "72 個花片圍成空心正三角形，每邊有多少個花片？", "hint": "三個角要避免重複計數；每邊少算一角是 72÷3。", "steps": "72÷3＝24；24＋1＝25。", "answer": "25 個。", "visual": "triangle,5"}, {"sec": "8-3", "page": "126", "title": "1 餐廳選一餐", "question": "義大利麵 5 種、燉飯 6 種、披薩 3 種，只點一個餐，有幾種選擇？", "hint": "只選其中一類的一項，用加法還是乘法？", "steps": "5＋6＋3＝14。", "answer": "14 種。", "visual": "choices,5,6,3"}, {"sec": "8-3", "page": "126", "title": "2 二位偶數", "question": "數字卡 0、3、5、8 選兩張排二位偶數，不重複，有幾種？", "hint": "個位只能是 0 或 8；十位不能是 0。", "steps": "個位 0：30、50、80；個位 8：38、58。3＋2＝5。", "answer": "5 種。", "visual": "digits,0358,even"}, {"sec": "8-3", "page": "126", "title": "練習 二位奇數", "question": "0、1、2、3、4 選兩張排二位奇數，不重複，有幾種？", "hint": "個位必須是 1 或 3；十位不為 0。", "steps": "個位 1：21、31、41；個位 3：13、23、43。3＋3＝6。", "answer": "6 種。", "visual": "digits,01234,odd"}, {"sec": "8-3", "page": "127", "title": "3① 一件上衣配褲子", "question": "1 件上衣和 4 件褲子，有幾種搭配？", "hint": "每件上衣可以配每件褲子。", "steps": "1×4＝4。", "answer": "4 種。", "visual": "combo,1,4,👕,👖"}, {"sec": "8-3", "page": "127", "title": "3② 兩件上衣配褲子", "question": "2 件上衣和 4 件褲子，有幾種搭配？", "hint": "每件上衣都有 4 個選擇。", "steps": "4×2＝8，或 2×4＝8。", "answer": "8 種。", "visual": "combo,2,4,👕,👖"}, {"sec": "8-3", "page": "127", "title": "3③ 三件上衣配褲子", "question": "3 件上衣和 4 件褲子，有幾種搭配？", "hint": "每件上衣配 4 件褲子，分三組。", "steps": "4×3＝12。", "answer": "12 種。", "visual": "combo,3,4,👕,👖"}, {"sec": "8-3", "page": "127", "title": "練習 杯子與杯蓋", "question": "5 個不同杯子和 3 個不同杯蓋，有幾種搭配？", "hint": "每個杯子都可以搭配三個杯蓋。", "steps": "5×3＝15。", "answer": "15 種。", "visual": "combo,5,3,🥤,🔵"}, {"sec": "8-3", "page": "128", "title": "4 速食套餐", "question": "主餐豬肉、牛肉、鱈魚；副餐薯條、蛋塔、沙拉、熱狗；飲料汽水、綠茶。各選一份，共幾種套餐？", "hint": "先算主餐與副餐，再乘飲料種數。", "steps": "3×4＝12；12×2＝24。", "answer": "24 種。", "visual": "meal"}, {"sec": "8-3", "page": "128", "title": "5 上學經過橋", "question": "從家出發，經橋到學校。觀察路線圖，有幾種走法？", "hint": "先數橋前的路線，再數橋後的路線。", "steps": "橋前 3 條、橋後 2 條；3×2＝6。", "answer": "6 種。", "visual": "routes,3,2"}, {"sec": "8-3", "page": "128", "title": "練習 登山步道", "question": "依圖從起點走到終點，途經兩座橋，有幾種走法？", "hint": "分別數三段路線，每段選一條。", "steps": "第一段 4 條、第二段 3 條、第三段 2 條；4×3×2＝24。", "answer": "24 種。", "visual": "routes,4,3,2"}, {"sec": "8-4", "page": "129", "title": "1① 直角三角形銳角關係", "question": "直角三角形的兩個銳角 A、C，如何列式表示其關係？", "hint": "三角形內角和 180°，其中直角 90°。", "steps": "180°－90°＝90°，所以 A＋C＝90°；也能表示 A＝90°－C 或 C＝90°－A。", "answer": "∠A＋∠C＝90°。", "visual": "angles"}, {"sec": "8-4", "page": "129", "title": "1② 銳角的變化", "question": "當直角三角形的 ∠A 變大時，∠C 會如何變化？", "hint": "兩角相加的結果會變嗎？", "steps": "A 增加多少度，C 就減少多少度，兩角之和固定 90°。", "answer": "A 變大，C 變小；和不變。", "visual": "angles"}, {"sec": "8-4", "page": "129", "title": "2① 爸爸與小翰年齡表", "question": "爸爸 29～34 歲時，小翰依序從 1 歲開始。完成表格並說明年齡差。", "hint": "每過一年兩人同時增加一歲。", "steps": "爸爸 29、30、31、32、33、34；小翰 1、2、3、4、5、6；每組相減皆為 28。", "answer": "相差 28 歲，差固定。", "visual": "age"}, {"sec": "8-4", "page": "129", "title": "2② 爸爸 40 歲", "question": "當爸爸 40 歲時，小翰幾歲？", "hint": "年齡差固定 28 歲。", "steps": "40－28＝12。", "answer": "12 歲。", "visual": "age"}, {"sec": "8-4", "page": "129", "title": "2③ 小翰 20 歲", "question": "當小翰 20 歲時，爸爸幾歲？", "hint": "爸爸比小翰大 28 歲。", "steps": "20＋28＝48。", "answer": "48 歲。", "visual": "age"}, {"sec": "8-4", "page": "129", "title": "2④ 年齡關係算式", "question": "怎麼列式表示爸爸與小翰的年齡關係？", "hint": "每年差多少？", "steps": "爸爸年齡－小翰年齡＝28；也可改寫為爸爸年齡＝小翰年齡＋28。", "answer": "爸爸年齡－小翰年齡＝28（歲）。", "visual": "age"}, {"sec": "8-4", "page": "130", "title": "3① 火鍋升級套餐表", "question": "單點豬肉、雞肉、牛肉、海鮮鍋分別 160、180、195、210 元。升級套餐各加 80 元，完成價錢表。", "hint": "每個單點都增加同樣金額。", "steps": "160＋80＝240；180＋80＝260；195＋80＝275；210＋80＝290。", "answer": "240、260、275、290 元；套餐－單點＝80 元。", "visual": "prices"}, {"sec": "8-4", "page": "130", "title": "3② 畫線段圖", "question": "利用線段圖表示單點火鍋與加 80 元升級套餐的價錢關係。", "hint": "兩線段左端對齊，套餐比單點多一段。", "steps": "畫一段單點，套餐畫相同長度再接上標記 80 元的線段。", "answer": "套餐＝單點＋80 元。", "visual": "bars,單點,套餐,80,?"}, {"sec": "8-4", "page": "130", "title": "3③ 今日特餐", "question": "媽媽單點今日特餐，丹丹點同款升級套餐，兩餐合計 500 元，單點多少元？", "hint": "先把套餐多出的 80 元拿掉，剩兩份單點。", "steps": "（500－80）÷2＝210；套餐 210＋80＝290；210＋290＝500。", "answer": "單點 210 元。", "visual": "bars,單點,套餐,80,500"}, {"sec": "8-4", "page": "131", "title": "4 蛋糕與果汁", "question": "蛋糕與果汁合計 240 元，蛋糕比果汁貴 100 元，各多少元？", "hint": "把較大數多出的部分去掉，便是兩個較小數。", "steps": "小數：（240－100）÷2＝70；大數：70＋100＝170。也可（240＋100）÷2＝170。", "answer": "蛋糕 170 元，果汁 70 元。", "visual": "bars,果汁,蛋糕,100,240"}, {"sec": "8-4", "page": "131", "title": "5 長方形繩子", "question": "60 公分繩子圍成長方形，長比寬多 6 公分，長寬各多少？", "hint": "周長有兩長、兩寬；先求一長加一寬。", "steps": "60÷2＝30；（30－6）÷2＝12；12＋6＝18。", "answer": "長 18 公分，寬 12 公分。", "visual": "rect"}, {"sec": "8-4", "page": "132", "title": "6 平分糖果", "question": "哥哥 12 顆糖，弟弟 8 顆糖，要給弟弟幾顆才一樣多？", "hint": "兩人的差是 4，移動一顆會讓差減少 2。", "steps": "（12－8）÷2＝2；或（12＋8）÷2＝10，12－10＝2。", "answer": "2 顆，兩人各 10 顆。", "visual": "transfer,12,8,2,🍬,哥哥,弟弟"}, {"sec": "8-4", "page": "132", "title": "7 紅綠瓶水量", "question": "紅瓶 800 毫升、綠瓶 600 毫升，兩瓶一樣大。紅瓶倒多少給綠瓶才等量？", "hint": "多的一方倒出，少的一方同時增加。", "steps": "（800－600）÷2＝100；800－100＝600＋100＝700。", "answer": "100 毫升。", "visual": "transfer,800,600,100,💧,紅瓶,綠瓶"}, {"sec": "8-4", "page": "132", "title": "練習 糖罐", "question": "玻璃罐 200 公克糖，瓷罐 500 公克，瓷罐倒多少給玻璃罐才等重？", "hint": "先求兩罐相差多少，再平分差。", "steps": "（500－200）÷2＝150；各 350 公克。", "answer": "150 公克。", "visual": "transfer,500,200,150,🍬,瓷罐,玻璃罐"}, {"sec": "8-4", "page": "133", "title": "8 姐姐給弟弟貼紙", "question": "姐姐 30 張貼紙，給弟弟 4 張後兩人等量，弟弟原有幾張？", "hint": "姐姐減 4、弟弟加 4，所以原本相差 8。", "steps": "30－4＝26；26－4＝22；或 30－4×2＝22。", "answer": "22 張。", "visual": "inverse,30,4,down"}, {"sec": "8-4", "page": "133", "title": "9 弟弟給姐姐貼紙", "question": "姐姐 30 張，弟弟給她 4 張後兩人等量，弟弟原有幾張？", "hint": "姐姐增加 4；弟弟原有還要再加回 4。", "steps": "30＋4＝34；34＋4＝38；或 30＋4×2＝38。", "answer": "38 張。", "visual": "inverse,30,4,up"}, {"sec": "8-4", "page": "133", "title": "素養評量 分攤旅費", "question": "巧庭付車資 225 元，思妤付餐費 385 元。巧庭說再給思妤 160 元就能平分，對嗎？", "hint": "給錢的一方支出增加，收錢的一方支出減少。", "steps": "385－225＝160；160÷2＝80。225＋80＝385－80＝305。", "answer": "不對，巧庭應給思妤 80 元。", "visual": "transfer,385,225,80,💰,思妤,巧庭"}, {"sec": "練習園地", "page": "134", "title": "1① 緞帶兩端都繡", "question": "150 公分緞帶每隔 15 公分繡圖案，兩端都繡，共幾個？", "hint": "先找 15 公分的間隔數。", "steps": "150÷15＝10；10＋1＝11。", "answer": "11 個。", "visual": "line,10,both,⭐"}, {"sec": "練習園地", "page": "134", "title": "1② 緞帶一端繡", "question": "同一條 150 公分緞帶，每隔 15 公分繡圖案，只有一端繡，共幾個？", "hint": "一端有圖案，圖案數等於間隔數。", "steps": "150÷15＝10。", "answer": "10 個。", "visual": "line,10,one,⭐"}, {"sec": "練習園地", "page": "134", "title": "1③ 緞帶兩端不繡", "question": "同一條緞帶每隔 15 公分繡圖案，兩端都不繡，共幾個？", "hint": "兩端不繡，間隔比圖案多 1。", "steps": "150÷15＝10；10－1＝9。", "answer": "9 個。", "visual": "line,10,none,⭐"}, {"sec": "練習園地", "page": "134", "title": "2 空心方瓦正方形", "question": "用邊長 1 公分的正方形方瓦，排成邊長 10 公分的空心正方形，共需幾個方瓦？", "hint": "每邊 10 塊，角落重複。", "steps": "10×4－4＝36；或（10－1）×4＝36。", "answer": "36 個。", "visual": "hollow,10,10,■"}, {"sec": "練習園地", "page": "134", "title": "3 客運座位", "question": "客運 24 個座位，每排從左到右為 2、3、走道、1，往下一排各加 3。20 號是個人座還是雙人座？靠窗還是走道？", "hint": "每排三個座位，餘數對照第一排。", "steps": "20÷3＝6…2；第 7 排；餘 2 對應第一排 2 號，是雙人座靠窗。", "answer": "雙人座，靠窗。", "visual": "bus,20"}, {"sec": "練習園地", "page": "135", "title": "4 小吃店搭配", "question": "羹有魷魚、花枝、肉羹三種；麵有寬麵、細麵、拉麵三種；燙青菜有高麗菜和空心菜兩種。選一碗羹麵和一盤菜，幾種組合？", "hint": "羹、麵、菜各選一種。", "steps": "3×3＝9 種羹麵；9×2＝18。", "answer": "18 種。", "visual": "food"}, {"sec": "練習園地", "page": "135", "title": "5① 襯衫與裙子", "question": "襯衫與裙子共 1200 元，襯衫比裙子便宜 400 元，各多少元？", "hint": "先畫兩條左端對齊線段，大數多出 400。", "steps": "（1200－400）÷2＝400；400＋400＝800。", "answer": "襯衫 400 元，裙子 800 元。", "visual": "bars,襯衫,裙子,400,1200"}, {"sec": "練習園地", "page": "135", "title": "5② 天平綠豆", "question": "左托盤 480 公克綠豆，拿 50 公克到右托盤後平衡。右托盤原有多少公克？", "hint": "左邊減 50、右邊加 50，原差為 100。", "steps": "480－50＝430；430－50＝380；或 480－50×2＝380。", "answer": "380 公克。", "visual": "inverse,480,50,down"}];
+</script><script>
+// 完整題幹依使用者提供的課本第117–135頁轉錄。圖示內容以文字補充；解說仍獨立隱藏。
+const FULL_QUESTIONS=[
+'有一個圓形蛋糕，上面一圈排了 8 顆草莓，你知道草莓和草莓之間的間隔，會有幾個嗎？',
+'美美有一些編織花朵，用這些花朵縫在髮圈上做裝飾。美美想知道怎樣設計才好看，先將花朵分散裝在髮圈上排排看。根據花朵的數量畫畫看（3 朵花、4 朵花、5 朵花、6 朵花）。說說看，髮圈上有 3 朵花時，有幾個間隔？4 朵花呢？5 朵花呢？6 朵花呢？花朵數和間隔數一樣嗎？',
+'美美有一些編織花朵，用這些花朵縫在髮圈上做裝飾。接上題①，美美沿著一朵花旁剪斷 6 朵花的髮圈。觀察並說說看，你發現什麼？一端沒有花時，花朵數和間隔數還是一樣嗎？',
+'美美有一些編織花朵，用這些花朵縫在髮圈上做裝飾。接上題②，美美在剪開的 6 朵花髮圈的一端加了一朵花。觀察並說說看，你發現什麼？兩端都有花時，花朵數比間隔數多 1 嗎？',
+'美美有一些編織花朵，用這些花朵縫在髮圈上做裝飾。接上題③，美美把髮圈兩端的花都拿走。觀察並說說看，你發現什麼？兩端都沒有花時，花朵數比間隔數少 1 嗎？',
+'一座橋長 80 公尺，每隔 20 公尺要設置一盞路燈。用路燈符號畫在線段上，再寫出算式和答案。想想看，下列的路燈問題和上頁的髮圈問題，有什麼相似的地方？① 橋的起點不設置路燈，但終點（另一端）設置，共要幾盞路燈？',
+'一座橋長 80 公尺，每隔 20 公尺要設置一盞路燈。用路燈符號畫在線段上，再寫出算式和答案。② 橋的兩端都要設置路燈，共要幾盞路燈？',
+'一座橋長 80 公尺，每隔 20 公尺要設置一盞路燈。用路燈符號畫在線段上，再寫出算式和答案。③ 橋的兩端都不設置路燈，共要幾盞路燈？',
+'蛋糕師傅在周長 30 公分的圓形生日蛋糕上，沿著圓周每隔 6 公分裝飾一朵奶油花，這個蛋糕裝飾了幾朵奶油花？',
+'有一個圓形人工池塘的周長是 1080 公尺，沿著池塘邊，每隔相同的間隔長要立一個安全告示牌，共要立 20 個告示牌。兩個告示牌間的間隔長是多少公尺？想想看，圓形的池塘邊上，告示牌的數量和間隔數有什麼關係？',
+'卡丁車跑道長 700 公尺（如圖），沿著跑道邊，每隔相同間隔長要立一個指標牌，共要立 25 個指標牌。指標牌間的間隔長是幾公尺？有幾個間隔？怎麼用算式來表示間隔長？',
+'一條長 300 公分的窗簾軌道，要放 16 個窗簾掛鉤，兩端都放。每個掛鉤的間隔長都相同，每兩個掛鉤的間隔長是幾公分？想想看，直線的窗簾軌道，兩端都有掛鉤，間隔和掛鉤的數量有什麼關係？',
+'在長 80 公尺的走廊上要放 16 盆花，起點不放、終點要放，每盆花的間隔長都相同，每兩盆花的間隔長是多少公尺？',
+'奶奶要在一條 104 公分的緞帶縫上 7 顆鈕扣，兩端都不縫鈕扣，每顆鈕扣的間隔長相同，奶奶要每隔幾公分縫一顆鈕扣？',
+'玩具博覽會的會場要在走道的一邊插上 20 枝旗子，每兩枝旗子的間隔長是 80 公分，從第 6 枝到第 16 枝旗子的總間隔長是幾公分？想想看，直線的走道，兩端都有旗子，第 6 枝到第 16 枝有幾個間隔？',
+'姐姐要在繩子上綁 15 個繩結，每兩個繩結的間隔長是 12 公分，從第 7 個到第 13 個繩結的總間隔長是多少公分？',
+'圓形花圃外圍要種 30 棵日日春，每兩棵之間的間隔長是 50 公分。從第 10 棵到第 30 棵日日春的總間隔長是幾公分？',
+'小翰一家搭火車到花蓮玩。火車上裝飾的圖案如圖（綠色正三角形、橘色圓形、藍色倒三角形依序排列）。(1) 圖案是以幾個一組在排列？',
+'小翰一家搭火車到花蓮玩。火車上的裝飾圖案如圖（綠色正三角形、橘色圓形、藍色倒三角形依序排列）。(2) 圈圈看，第 25 個圖案是什麼？（綠色正三角形、橘色圓形、藍色倒三角形）25÷3＝＿＿…＿＿，餘數表示什麼意思？',
+'小翰一家搭火車到花蓮玩。火車上每節車廂的座位號碼排列如圖（第一排從左至右為 1、3、走道、4、2），說說看，車廂的座位號碼是怎麼排列的？(1) 在圖中座位空格寫出接下來的座位號碼。',
+'小翰一家搭火車到花蓮玩。火車上每節車廂的座位號碼排列如圖（第一排從左至右為 1、3、走道、4、2），說說看，車廂的座位號碼是怎麼排列的？(2) 媽媽的車票是 27 號，她會坐在哪一排？在靠窗還是靠走道的位置？所有單號靠走道的座位號碼，除以 4 後的餘數都是 3 嗎？',
+'多多用棉花棒排出如圖連續相連的正方形。① 用附件排排看，排 1 個正方形，需要幾根棉花棒？排 2 個正方形呢？排 3 個呢？完成下列表格：正方形個數 1、2、3、4、5、6、7；棉花棒數量依序填入（前兩格 4、7）。觀察看看，棉花棒是如何增加的？',
+'多多用棉花棒排出連續相連的正方形。② 想想看，怎麼用算式來表示正方形個數和棉花棒數量的關係？完成 1～5 個正方形的兩種算式，說說看，多多和皮皮的算式是怎麼想的？每個數代表什麼意思？想想看，還有其他的做法嗎？',
+'多多用棉花棒排出連續相連的正方形。③ 排 20 個連續相連的正方形，共要幾根棉花棒？',
+'美美用花片排出如圖的空心正方形。① 排排看，排成一個每邊 3 個、4 個、5 個花片的空心正方形，各需要幾個花片？說說看，圖形是怎樣變化的？完成兩種算式，說說看，美美和丹丹的算式是怎麼想的？每個數代表什麼意思？想想看，還有其他的做法嗎？',
+'美美用花片排出如圖的空心正方形。② 排成每邊 30 個花片的空心正方形，共要幾個花片？',
+'多多用 72 個花片圍成一個空心正三角形，這個正三角形每邊有多少個花片？',
+'皮皮和家人一起到餐廳用餐，皮皮只要點 1 個餐，他有幾種選擇？菜單：義大利麵（海鮮、奶油、蘑菇、臘腸、蛤蜊）；燉飯（海鮮、臘腸、蘑菇、雞肉、南瓜、墨魚）；披薩（海鮮、總匯、海陸）。',
+'用 0、3、5、8 四張數字卡，選其中 2 張排成一個二位數，數字不能重複、要排列出偶數，有幾種選擇方法？個位數是 0，有幾種選擇？個位數是 8 呢？合起來有幾種？',
+'用 0、1、2、3、4 五張數字卡，選其中 2 張排成一個二位數，數字不能重複、要排出奇數，有幾種選擇方法？',
+'美美的衣櫃裡有一些衣服和褲子。① 1 件上衣和 4 件褲子，有幾種搭配的組合？',
+'美美的衣櫃裡有一些衣服和褲子。② 2 件上衣和 4 件褲子，有幾種搭配的組合？寫出算式算算看。',
+'美美的衣櫃裡有一些衣服和褲子。③ 3 件上衣和 4 件褲子，有幾種搭配的組合？寫出算式算算看。',
+'餐櫃裡有 5 個不同的杯子和 3 個不同的杯蓋，有幾種杯子配杯蓋的組合？',
+'皮皮到速食店點一份套餐，套餐要選一種主餐、一種副餐和一種飲料，共有幾種選擇的組合？主餐：豬肉、牛肉、鱈魚；副餐：薯條、蛋塔、沙拉、熱狗；飲料：汽水、綠茶。',
+'妮妮要從家裡走到學校，中間要經過一座橋，有幾種走法的組合？在過橋之前，從妮妮家到橋，有幾種走法？過橋之後，從橋到學校，有幾種走法？請觀察路線圖。',
+'皮皮走登山步道，從起點到終點有幾種走法的組合？請觀察圖中經過兩座橋的路線。',
+'觀察下列直角三角形中兩個銳角間的角度變化，並回答問題。（∠A、∠C 依序為 20°、70°；30°、60°；45°、45°；55°、35°；15°、75°。）① 兩個銳角的關係怎麼列式表示？∠A＋∠C＝＿＿，還有不同的表示法嗎？',
+'觀察下列直角三角形中兩個銳角間的角度變化，並回答問題。（∠A、∠C 依序為 20°、70°；30°、60°；45°、45°；55°、35°；15°、75°。）② 當 ∠A 變大時，∠C 會如何改變？你是怎麼知道的？',
+'下表是爸爸年齡和小翰年齡的關係，完成表格並回答問題。爸爸年齡（歲）：29、30、31、32、33、34；小翰年齡（歲）：1、2、3、4、＿＿、＿＿；年齡相差（歲）：逐格填入。① 爸爸年齡和小翰年齡相差幾歲？相差的歲數都固定嗎？',
+'下表是爸爸年齡和小翰年齡的關係：爸爸 29 歲時小翰 1 歲，以後每年兩人皆增加 1 歲。② 當爸爸 40 歲時，小翰幾歲？',
+'下表是爸爸年齡和小翰年齡的關係：爸爸 29 歲時小翰 1 歲，以後每年兩人皆增加 1 歲。③ 當小翰 20 歲時，爸爸幾歲？',
+'下表是爸爸年齡和小翰年齡的關係：爸爸 29 歲時小翰 1 歲，以後每年兩人皆增加 1 歲。④ 怎麼列式表示爸爸年齡和小翰年齡間的關係？爸爸年齡－小翰年齡＝＿＿。',
+'媽媽帶丹丹到火鍋店用餐，媽媽單點了一個今日特餐，丹丹點了一個今日特餐升級套餐。菜單：豬肉鍋 160 元、雞肉鍋 180 元、牛肉鍋 195 元、海鮮鍋 210 元、今日特餐驚喜價；加 80 元升級套餐有沙拉、果汁、甜點。① 完成表格，並列式表示單點和套餐的價錢關係。說說看，你是怎麼想的？',
+'媽媽帶丹丹到火鍋店用餐，媽媽單點了一個今日特餐，丹丹點了一個今日特餐升級套餐。加 80 元升級套餐。② 畫線段圖表示單點和套餐的價錢。',
+'媽媽帶丹丹到火鍋店用餐，媽媽單點了一個今日特餐，丹丹點了一個今日特餐升級套餐，加 80 元升級套餐。③ 媽媽和丹丹點的兩個餐共花了 500 元，單點一個今日特餐是多少元？檢查看看，算出來的答案，套餐有比單點多 80 元嗎？他們點的兩個餐合起來是 500 元嗎？',
+'媽媽花 240 元買了一個蛋糕和一瓶果汁，蛋糕比果汁貴 100 元，蛋糕和果汁各是多少元？',
+'用一條長 60 公分的繩子圍成一個長方形，且長比寬多 6 公分，長和寬各是多少公分？',
+'哥哥有 12 顆糖果，弟弟有 8 顆糖果，哥哥要給弟弟幾顆，兩人的糖果才會一樣多？說說看，怎麼檢查算出來的答案是不是正確？',
+'有紅、綠兩個一樣大的瓶子，紅瓶子裝水 800 毫升，綠瓶子裝水 600 毫升，紅瓶子的水要倒多少毫升到綠瓶子，兩個瓶子裝的水才會一樣多？',
+'玻璃罐裡裝了 200 公克的糖，瓷罐裡裝了 500 公克的糖，瓷罐裡的糖要倒多少公克到玻璃罐裡，兩個罐子裡裝的糖才會一樣重？',
+'姐姐有 30 張貼紙，姐姐給弟弟 4 張後，兩個人的貼紙就會一樣多。弟弟原有幾張貼紙？說說看，怎麼檢查算出來的答案是不是正確？',
+'姐姐有 30 張貼紙，弟弟給姐姐 4 張後，兩個人的貼紙就會一樣多。弟弟原有幾張貼紙？',
+'巧庭和思妤結伴旅遊，巧庭付了車資 225 元，思妤付了餐費 385 元。巧庭說：「思妤比我多付 160 元，我只要再給她 160 元，這樣我們分攤的錢就一樣多了。」巧庭說的對嗎？把你判斷的方法寫下來。',
+'一條長 150 公分的緞帶，每隔 15 公分要繡一個圖案，回答下列問題。① 緞帶的兩端都要繡，共要繡幾個圖案？',
+'一條長 150 公分的緞帶，每隔 15 公分要繡一個圖案，回答下列問題。② 緞帶的一端要繡，另一端不繡，共要繡幾個圖案？',
+'一條長 150 公分的緞帶，每隔 15 公分要繡一個圖案，回答下列問題。③ 緞帶的兩端都不繡，共要繡幾個圖案？',
+'丹丹用邊長 1 公分的正方形方瓦排成一個空心正方形，如下圖。邊長 10 公分的空心正方形，共需要幾個正方形方瓦？',
+'一輛客運有 24 個座位，座位安排如圖（第一排從左至右為 2、3、走道、1）。第 20 號座位是個人座還是雙人座？是靠窗還是靠走道？',
+'來來小吃店的菜單如圖，皮皮想點一碗羹麵加一盤燙青菜，有幾種選擇的組合？羹麵 50 元（魷魚羹、花枝羹、肉羹；麵條可選寬麵、細麵、拉麵），燙青菜 30 元（高麗菜、空心菜）。',
+'先完成線段圖，再寫出算式做做看。① 媽媽花 1200 元買了一件襯衫和裙子，襯衫比裙子便宜 400 元，襯衫和裙子各是多少元？',
+'先完成線段圖，再寫出算式做做看。② 天平的左托盤放了 480 公克的綠豆，天平的右托盤也放了一些綠豆，如圖。把左托盤的綠豆拿 50 公克放到右托盤後，天平兩邊就會平衡。右托盤原來放了多少公克的綠豆？'
+];
+if(FULL_QUESTIONS.length!==QUESTIONS.length)throw Error('題幹數量不合');
+QUESTIONS.forEach((q,i)=>q.question=FULL_QUESTIONS[i]);
+
+</script><script>
+// Each question has its own editable parameters, validated mathematical model and teaching methods.
+const MODELS=[];
+const field=(label,value,min=1,max=2000,step=1)=>({label,value,min,max,step});
+const model=(ids,fields,concept,generate)=>{for(const i of ids)MODELS[i]={fields,concept,generate}};
+const out=(question,hint,steps,answer,visual,check=null,alternate='')=>({question,hint,steps,answer,visual,check,alternate});
+const eq=(x)=>String(x);
+const circle=(n,e,max)=>'circle,'+Math.min(n,40)+','+e+(max?','+max:'');
+const lineV=(n,mode,e)=>'line,'+Math.min(n,40)+','+mode+','+e;
+const modes=['one','both','none'];
+const modName={one:'只有一端',both:'兩端都',none:'兩端都不'};
+const delta={one:0,both:1,none:-1};
+const addText={one:'',both:'＋1',none:'－1'};
+model([0],[field('草莓數',8,3,40)],'封閉圖形：物件數＝間隔數',([n])=>out('圓形蛋糕上沿一圈擺 '+n+' 顆草莓，共有幾個間隔？','最後一顆到第一顆也算一個間隔。','沿圓周數，每個物件對應一個下一段間隔。',n+' 個間隔。',circle(n,'🍓'),[n],'從第一顆出發，走到下一顆算一段，直到回到第一顆，共 '+n+' 段。'));
+model([1],[field('花朵數',3,3,40)],'封閉圖形：物件數＝間隔數',([n])=>out('圓形髮圈擺 '+n+' 朵花，有幾個間隔？','最後一朵與第一朵相連。','每朵花對應一個間隔。',n+' 個。',circle(n,'🌸'),[n],'對著每朵花往順時針數下一個空隙，花與空隙一一對應。'));
+for(let i=2;i<=4;i++){let mode=modes[i-2];model([i],[field('間隔數',6,2,40)],'直線間隔：端點條件',([n])=>out('將髮圈剪開為 '+n+' 個間隔，'+modName[mode]+'放花，共有幾朵花？','先看有幾個間隔，再檢查兩端情況。',n+addText[mode]+'＝'+(n+delta[mode]),(n+delta[mode])+' 朵。',lineV(n,mode,'🌸'),[n+delta[mode]],'先把兩端都放花，得到 '+(n+1)+' 朵，再移除不放花的一端或兩端。'))}
+for(let i of [5,6,7,54,55,56]){let mode=i<8?modes[i-5]:['both','one','none'][i-54],ribbon=i>=54; model([i],[field('總長',ribbon?150:80,1,2000),field('每段間隔長',ribbon?15:20,1,2000)],'直線間隔：總長÷間隔長，再依端點調整',([l,d])=>{if(l%d||l/d>40)throw Error('總長須能整除間隔長，且間隔數 1～40。');let n=l/d,v=n+delta[mode];return out((ribbon?'緞帶長 ':'橋長 ')+l+' '+(ribbon?'公分':'公尺')+'，每隔 '+d+' 設一個'+(ribbon?'圖案':'路燈')+'，'+modName[mode]+'設，共需幾個？','先求間隔數，再看兩端。',l+'÷'+d+'＝'+n+'（間隔）；'+n+addText[mode]+'＝'+v,v+' 個。',lineV(n,mode,ribbon?'⭐':'💡'),[v],'列出位置 0、'+d+'、…、'+l+'，再保留符合端點條件的點。')})}
+model([8],[field('周長（公分）',30),field('間隔長（公分）',6)],'封閉圖形：周長÷間隔長',([l,d])=>{if(l%d||l/d<3||l/d>40)throw Error('周長須能整除間隔長，且間隔數 3～40。');return out('圓形蛋糕周長 '+l+' 公分，每隔 '+d+' 公分裝飾一朵奶油花，共幾朵？','封閉圖形的花數等於間隔數。',l+'÷'+d+'＝'+l/d,l/d+' 朵。',circle(l/d,'🌼'),[l/d],'以每 '+d+' 公分為一組，數出完整一圈共有幾組。')});
+for(let i of [9,10]){let pond=i===9;model([i],[field('周長（公尺）',pond?1080:700),field('告示牌數',pond?20:25,3,40)],'封閉圖形：周長÷物件數',([l,n])=>{if(l%n)throw Error('請設定能整除的周長與牌數。');return out((pond?'圓形池塘':'封閉跑道')+'周長 '+l+' 公尺，一圈等距設 '+n+' 個牌，間隔長多少？','牌數就是間隔數。',l+'÷'+n+'＝'+l/n,l/n+' 公尺。',circle(n,'🚩'),[l/n],'用乘法反推：'+n+'×間隔長＝'+l+'。')})}
+for(let i of [11,12,13]){let mode=['both','one','none'][i-11],emoji=['●','🪴','🔘'][i-11],name=['掛鉤','盆花','鈕扣'][i-11],unit=i===12?'公尺':'公分';model([i],[field('總長（'+unit+'）',[300,80,104][i-11]),field(name+'數',[16,16,7][i-11],2,39)],'直線間隔：由物件數反推間隔數',([l,k])=>{let n=k-delta[mode];if(l%n)throw Error('總長須能整除間隔數（'+n+'）。');return out('長 '+l+' '+unit+'，等距排 '+k+' 個'+name+'，'+modName[mode]+'放，間隔長多少？','物件數先依端點換算為間隔數。',k+(delta[mode]===1?'－1':delta[mode]===-1?'＋1':'')+'＝'+n+'；'+l+'÷'+n+'＝'+l/n,l/n+' '+unit+'。',lineV(n,mode,emoji),[l/n],'畫點和線段，逐段數出 '+n+' 個間隔，再平分總長。')})}
+for(let i of [14,15,16]){let v=[[6,16,80],[7,13,12],[10,30,50]][i-14],name=['旗子','繩結','花'][i-14];model([i],[field('起始編號',v[0],1,100),field('結束編號',v[1],2,140),field('間隔長（公分）',v[2])],'編號間隔：後號－前號',([s,e,d])=>{if(e<=s||e-s>40)throw Error('結束編號須較大，且最多相差 40。');return out('相鄰'+name+'每隔 '+d+' 公分，從第 '+s+' 個到第 '+e+' 個（沿編號增加方向）總長多少？','數的是空隙，而非物件。',e+'－'+s+'＝'+(e-s)+'；'+(e-s)+'×'+d+'＝'+(e-s)*d,(e-s)*d+' 公分。','range,'+s+','+e+','+['🚩','●','🌸'][i-14],[(e-s)*d],'用座標差：第 '+e+' 個位置減去第 '+s+' 個位置＝('+e+'－'+s+')×'+d+'。')})}
+model([17],[field('重複圖案種類數',3,2,6)],'循環規律：最小重複單位',([n])=>out('觀察圖案依序重複排列，每幾個是一組？','找到首次回到開頭圖案的位置。','第 '+(n+1)+' 個與第 1 個相同。',n+' 個一組。','pattern,'+n,[n],'圈出第一組，再與第二組逐一比對。'));
+model([18],[field('一組圖案數',3,2,6),field('指定第幾個',25,1,500)],'循環規律：商與餘數',([n,k])=>{let r=k%n||n;return out('圖案每 '+n+' 個一組循環，第 '+k+' 個是組內第幾個？','餘數 0 代表組內最後一個。',k+'÷'+n+'＝'+Math.floor(k/n)+'…'+k%n+'，對照組內順序。','組內第 '+r+' 個。','pattern,'+n,[r],'從 '+k+' 不斷減 '+n+'，直到剩 1～'+n+'。')});
+model([19],[field('指定排數',6,2,20)],'座位規律：每排 4 個，縱向加 4',([k])=>{let b=(k-1)*4;return out('火車每排由左到右為單號、單號、走道、雙號、雙號（第 1 排 1、3、4、2）。填出第 '+k+' 排。','每往下一排相同位置加 4。','前面 '+(k-1)+' 排共有 '+b+' 座；第一排各加 '+b+'。', [b+1,b+3,b+4,b+2].join('、')+'（由左到右）。','train,'+(k*4)+',fill',[b+1,b+3,b+4,b+2],'從上一排的各座號加 4，得到下一排。')});
+for(let i of [20,58]){let per=i===20?4:3;model([i],[field('指定座號',i===20?27:20,1,per*20)],'座位規律：商找排數、餘數找位置',([n])=>{let r=n%per||per,row=Math.ceil(n/per),place=per===4?(r>=3?'靠走道':'靠窗'):(r===3?'雙人座靠走道':r===2?'雙人座靠窗':'個人座靠窗');return out((per===4?'火車排列 1、3、走道、4、2':'客運排列 2、3、走道、1')+'，每往下一排加 '+per+'。'+n+' 號在第幾排？座位位置為何？','餘數指由小到大的順序，餘 0 是組內末位。',n+'÷'+per+'＝'+Math.floor(n/per)+'…'+n%per+'；對照第 1 排 '+r+' 號。','第 '+row+' 排，'+place+'。',(per===4?'train,':'bus,')+n,[row,place],'先找不小於 '+n+' 的最小 '+per+' 倍數 '+row*per+'，即可確定排數，再對照同欄。')})}
+for(let i of [21,22,23])model([i],[field('正方形個數',[7,5,20][i-21],1,40)],'數形規律：相連圖形共用邊',([n])=>out('排 '+n+' 個相連正方形，需要幾根棉花棒？','第一個 4 根，之後每次多 3 根。','4＋3×('+n+'－1)＝'+(3*n+1),(3*n+1)+' 根。','sticks,'+n,[3*n+1],'方法二：1＋3×'+n+'＝'+(3*n+1)+'（先放一根，再每組加三根）。\n方法三：上下各 '+n+' 根，中間直邊 '+(n+1)+' 根，合計 '+(3*n+1)+'。'));
+for(let i of [24,25,57])model([i],[field('每邊個數',i===24?3:i===25?30:10,3,40)],'空心正方形：角落不得重複計數',([n])=>out('每邊 '+n+' 個'+(i===57?'方瓦':'花片')+'，排成空心正方形，共需幾個？','四個角各被數了兩次。',n+'×4－4＝'+(4*n-4),(4*n-4)+' 個。','hollow,'+n+','+n+','+(i===57?'■':'🌸'),[4*n-4],'方法二：('+n+'－1)×4＝'+(4*n-4)+'。\n方法三：'+n+'×2＋('+n+'－2)×2＝'+(4*n-4)+'。'));
+model([26],[field('總花片數',72,6,117,1)],'空心正三角形：每邊少數一角',([n])=>{if(n%3)throw Error('總花片數須為 3 的倍數。');let k=n/3+1;return out(n+' 個花片排成空心正三角形，每邊幾個？','三個角不得重複計數。',n+'÷3＋1＝'+k,k+' 個。','triangle,'+k,[k],'先補回重複計算的三個角，再除以 3：('+n+'＋3)÷3＝'+k+'。')});
+model([27],[field('義大利麵種類',5,1,12),field('燉飯種類',6,1,12),field('披薩種類',3,1,12)],'加法原理：各類擇一',([a,b,c])=>out('餐廳有義大利麵 '+a+' 種、燉飯 '+b+' 種、披薩 '+c+' 種，只選一餐，有幾種選擇？','只選一類中的一項，不是每類都選。',a+'＋'+b+'＋'+c+'＝'+(a+b+c),(a+b+c)+' 種。','choices,'+a+','+b+','+c,[a+b+c],'將所有選項依類別逐項列出，再計數。'));
+for(let i of [28,29])model([i],[field('數字卡數量',i===28?4:5,2,8),field('起始數字',0,0,8),field('奇偶條件（0偶，1奇）',i===28?0:1,0,1)],'加法原理：分類列舉、十位不可為 0',([n,start,odd])=>{let ds=i===28&&n===4&&start===0?[0,3,5,8]:Array.from({length:n},(_,j)=>(start+j)%10),ends=ds.filter(d=>d%2===odd),groups=ends.map(e=>ds.filter(d=>d!==0&&d!==e).map(d=>10*d+e)),total=groups.flat().length;return out('用 '+ds.join('、')+' 數字卡，不重複選兩張排成二位'+(odd?'奇':'偶')+'數，有幾種？','按個位數分類，十位不能為 0。',ends.map((e,j)=>'個位 '+e+'：'+(groups[j].join('、')||'無')+'（'+groups[j].length+' 種）').join('\n')+'\n合計 '+total+' 種。',total+' 種。','digits,'+ds.join('')+','+(odd?'odd':'even'),[total],'也可列表：十位為每個非零數字，逐一搭配符合奇偶條件且不同的個位。')});
+for(let i of [30,31,32,33])model([i],[field(i===33?'杯子數':'上衣數',i===33?5:i-29,1,8),field(i===33?'杯蓋數':'褲子數',i===33?3:4,1,8)],'乘法原理：每項都能搭配另一類',([a,b])=>out((i===33?'杯子 ':'上衣 ')+a+' 種，'+(i===33?'杯蓋 ':'褲子 ')+b+' 種，各選一個，有幾種搭配？','每個第一類選項都可以搭配全部第二類。',a+'×'+b+'＝'+a*b,a*b+' 種。','combo,'+a+','+b+','+(i===33?'🥤,🔵':'👕,👖'),[a*b],'方法二：'+Array(a).fill(b).join('＋')+'＝'+a*b+'。\n方法三：畫樹狀圖或用表格列舉。'));
+for(let i of [34,35,36,59]){let f=i===34?[3,4,2]:i===35?[3,2]:i===36?[4,3,2]:[3,3,2],labels=i===34?['主餐','副餐','飲料']:i===59?['羹類','麵條','青菜']:f.map((_,j)=>'第 '+(j+1)+' 段路線');model([i],f.map((x,j)=>field(labels[j]+'數量',x,1,8)),'乘法原理：分階段選擇',v=>{let ans=v.reduce((a,b)=>a*b,1);return out(labels.map((x,j)=>x+' '+v[j]+' 種').join('，')+'，每類各選一種，共幾種組合？','每個選擇都可與下一類任一選項搭配。',v.join('×')+'＝'+ans,ans+' 種。',(i===34?'meal':i===59?'food':'routes')+','+v.join(','),[ans],'分步計算：先列前兩類 '+v[0]+'×'+v[1]+'＝'+v[0]*v[1]+' 種'+(v.length===3?'，再讓每一組配 '+v[2]+' 種。':'。')+' 也可用樹狀圖列舉。')})}
+for(let i of [37,38])model([i],[field('角 A（度）',35,1,89),...(i===38?[field('角 A 增加（度）',10,1,88)]:[])],'和不變：直角三角形兩銳角和 90°',([a,inc])=>{if(inc&&a+inc>=90)throw Error('增加後仍須為銳角。');let c=90-a,ans=inc?c-inc:c;return out('直角三角形 ∠A＝'+a+'°，'+(inc?'若 ∠A 增加 '+inc+'°，新 ∠C':'∠C')+' 是幾度？','內角和 180°，直角是 90°。','180－90＝90；90－'+(inc?a+inc:a)+'＝'+ans,ans+'°。','angles,'+a,[ans],'兩角互補成 90°；'+(inc?'原 C 為 '+c+'°，A 增加 '+inc+'°，C 減少同樣角度。':'所以 A＋C＝90°。'))});
+for(let i of [39,40,41,42])model([i],[field('爸爸起始年齡',29,2,90),field('孩子起始年齡',1,0,80),...(i===40?[field('爸爸後來年齡',40,2,100)]:i===41?[field('孩子後來年齡',20,0,90)]:[])],'差不變：同時增加相同數量',([a,b,k])=>{if(a<=b||(i===40&&k<a)||(i===41&&k<b))throw Error('爸爸須較年長，後來年齡不能小於起始年齡。');let d=a-b,ans=i===40?k-d:i===41?k+d:d;return out('爸爸 '+a+' 歲，孩子 '+b+' 歲。'+(i===40?'爸爸 '+k+' 歲時，孩子多大？':i===41?'孩子 '+k+' 歲時，爸爸多大？':'兩人年齡相差多少？差會改變嗎？'),'每過一年兩人同時加一歲。',a+'－'+b+'＝'+d+(i===40?'；'+k+'－'+d+'＝'+ans:i===41?'；'+k+'＋'+d+'＝'+ans:'；差固定。'),ans+' 歲。','age,'+a+','+b,[ans],'用時間差：'+(i===40?'爸爸經過 '+(k-a)+' 年，孩子也增加相同歲數。':i===41?'孩子經過 '+(k-b)+' 年，爸爸也增加相同歲數。':'(爸爸＋經過年數)－(孩子＋經過年數)＝原差。'))});
+model([43],[field('豬肉鍋',160),field('雞肉鍋',180),field('牛肉鍋',195),field('海鮮鍋',210),field('升級加價',80)],'差不變：各量增加固定差',v=>{let a=v.slice(0,4),d=v[4],b=a.map(x=>x+d);return out('四種火鍋單點為 '+a.join('、')+' 元，套餐加 '+d+' 元，四種套餐各多少？','每個價格增加相同金額。',a.map((x,j)=>x+'＋'+d+'＝'+b[j]).join('\n'),b.join('、')+' 元。','prices,'+v.join(','),b,'反向驗算：每種套餐－單點都等於 '+d+'。')});
+model([44],[field('升級加價',80)],'和差線段圖：相同量與多出部分',([d])=>out('套餐比單點貴 '+d+' 元。畫線段圖，列出套餐與單點的關係。','兩線段左端對齊。','套餐＝單點＋'+d,'兩量相差 '+d+' 元。','bars,單點,套餐,'+d+',?',[d],'單點＝套餐－'+d+'；差＝套餐－單點。'));
+for(let i of [45,46,60]){let l=i===45?['單點','套餐']:i===46?['果汁','蛋糕']:['襯衫','裙子'];model([i],[field('兩量合計',i===45?500:i===46?240:1200,2,5000),field('兩量相差',i===45?80:i===46?100:400,0,4998)],'和差問題：已知和、差求兩量',([s,d])=>{if(s<=d||(s-d)%2)throw Error('和須大於差，且和減差須為偶數。');let a=(s-d)/2,b=a+d;return out(l[0]+'和'+l[1]+'共 '+s+' 元，'+l[1]+'比'+l[0]+'貴 '+d+' 元。'+(i===45?'單點多少元？':'兩者各多少元？'),'先去掉多出的差，剩兩個較小量。','('+s+'－'+d+')÷2＝'+a+'；'+a+'＋'+d+'＝'+b,i===45?l[0]+' '+a+' 元。':l[0]+' '+a+' 元，'+l[1]+' '+b+' 元。','bars,'+l.join(',')+','+d+','+s,i===45?[a]:[a,b],'方法二：先求較大數 ('+s+'＋'+d+')÷2＝'+b+'；再減 '+d+' 得 '+a+'。\n驗算：'+a+'＋'+b+'＝'+s+'；'+b+'－'+a+'＝'+d+'。')})}
+model([47],[field('周長',60,4,2000),field('長比寬多',6,0,500)],'和差問題：長寬和＝周長÷2',([p,d])=>{let s=p/2;if(p%2||s<=d||(s-d)%2)throw Error('請使周長為偶數、半周長大於差，且半周長減差為偶數。');let w=(s-d)/2,l=w+d;return out('長方形周長 '+p+' 公分，長比寬多 '+d+' 公分，長和寬各多少？','先求一長＋一寬。',p+'÷2＝'+s+'；('+s+'－'+d+')÷2＝'+w+'；'+w+'＋'+d+'＝'+l,'長 '+l+'、寬 '+w+' 公分。','rect,'+p+','+d,[l,w],'方法二：('+s+'＋'+d+')÷2＝'+l+'，再減 '+d+'。')});
+for(let i of [48,49,50,53]){let v={48:[12,8,'糖果','顆','哥哥','弟弟','🍬'],49:[800,600,'水','毫升','紅瓶','綠瓶','💧'],50:[500,200,'糖','公克','瓷罐','玻璃罐','🍬'],53:[385,225,'旅費','元','思妤','巧庭','💰']}[i];model([i],[field(v[4]+'數量',v[0],2,5000),field(v[5]+'數量',v[1],0,5000)],'差的一半：移轉使兩量相等',([a,b])=>{if(a<b||(a-b)%2)throw Error('前者須不少於後者，且差為偶數。');let m=(a-b)/2;return out(v[4]+'有／已付 '+a+' '+v[3]+'，'+v[5]+'有／已付 '+b+' '+v[3]+'。'+(i===53?v[5]+'應補給'+v[4]+'多少元，才能平均分攤？':v[4]+'要移轉多少給'+v[5]+'，兩者才相同？'),'移轉一單位，一方減一、另一方加一，差減少二。','('+a+'－'+b+')÷2＝'+m,m+' '+v[3]+'，平均各 '+(a-m)+'。','transfer,'+[a,b,m,v[6],v[4],v[5]].join(','),[m],'方法二：先平均 ('+a+'＋'+b+')÷2＝'+(a-m)+'；'+a+'－'+(a-m)+'＝'+m+'。')})}
+for(let i of [51,52,61]){let up=i===52,known=i===61?'左托盤':'姐姐',unknown=i===61?'右托盤':'弟弟',unit=i===61?'公克':'張';model([i],[field(known+'原有',i===61?480:30,2,5000),field('移轉量',i===61?50:4,0,2000)],'反推原量：原本相差移轉量的兩倍',([a,m])=>{let b=a+(up?2:-2)*m;if(b<0)throw Error('移轉量太大，反推數量不得為負。');return out(known+'原有 '+a+' '+unit+'，'+(up?unknown+'給'+known:known+'給'+unknown)+' '+m+' '+unit+' 後相等。'+unknown+'原有多少？','移轉後兩邊一樣多。原差是移轉量的兩倍。',a+(up?'＋':'－')+m+'×2＝'+b,b+' '+unit+'。','inverse,'+a+','+m+','+(up?'up':'down'),[b],'先求相等時每人 '+(a+(up?m:-m))+'，再將移轉量反向加回或減去：'+(a+(up?m:-m))+(up?'＋':'－')+m+'＝'+b+'。')})}
+
+</script><script>
+const ORIGINALS=QUESTIONS.map(q=>({...q}));
+const PRACTICE=[
+['8-1','基礎',5,[120,20]],['8-1','基礎',6,[60,10]],['8-1','基礎',8,[48,8]],['8-1','進階',11,[420,15]],['8-1','進階',13,[180,11]],['8-1','進階',14,[9,23,45]],
+['8-2','基礎',18,[3,38]],['8-2','基礎',20,[36]],['8-2','基礎',21,[9]],['8-2','進階',25,[24]],['8-2','進階',26,[96]],['8-2','進階',58,[44]],
+['8-3','基礎',27,[4,7,5]],['8-3','基礎',31,[3,5]],['8-3','基礎',29,[5,2,1]],['8-3','進階',34,[5,3,4]],['8-3','進階',36,[5,4,3]],['8-3','進階',28,[7,0,0]],
+['8-4','基礎',40,[35,7,49]],['8-4','基礎',45,[680,120]],['8-4','基礎',48,[28,12]],['8-4','進階',47,[96,10]],['8-4','進階',52,[46,9]],['8-4','進階',53,[760,430]],
+['8-1','進階',9,[1260,35]],['8-2','進階',18,[5,127]],['8-2','進階',23,[28]],['8-3','進階',27,[9,8,7]],['8-3','進階',31,[7,6]],['8-4','進階',38,[24,31]]
+];
+const CONCEPTS={
+'8-1':[['封閉圖形','物件數＝間隔數。','圓形蛋糕 8 顆草莓，間隔也有 8 個。',0],['直線的端點','兩端都放：間隔數＋1；一端放：相等；兩端不放：間隔數－1。','80 公尺橋，每 20 公尺一段，得 4 個間隔；兩端都放需 5 盞。',6],['給物件數，反推間隔','先判斷端點，再用總長÷間隔數。','16 個掛鉤、兩端都放：300÷(16－1)＝20 公分。',11],['編號的距離','後編號－前編號＝間隔數。','第 6～16 枝旗子：10×80＝800 公分。',14]],
+'8-2':[['循環規律','指定序號÷一組數量，餘數是組內順序；餘 0 是最後一個。','25÷3＝8…1，第 25 個是第一種。',18],['座位規律','每排座位數為除數；有餘數時商＋1，沒有餘數用商。','27÷4＝6…3，第 7 排，對照第 1 排 3 號靠走道。',20],['相連正方形','每增加一個共用一邊。棉花棒數＝4＋3×(n－1)＝3n＋1。','20 個連續相連：1＋3×20＝61 根。',23],['空心圖形','正方形：4×(每邊個數－1)；正三角形：3×(每邊個數－1)。','每邊 30 個的空心正方形：(30－1)×4＝116。',25]],
+'8-3':[['加法原理','只選一類中的一項，把各類數量相加。','5 種義大利麵、6 種燉飯、3 種披薩：5＋6＋3＝14。',27],['分類列舉','按位數或條件分類，不重複、不遺漏。','0、3、5、8 排偶數，個位 0 有 3 種，個位 8 有 2 種。',28],['乘法原理','每類各選一項且能自由搭配，將種類數相乘。','2 件衣服配 4 件褲子：2×4＝8。',31],['多階段組合','先算一段或一類，再乘下一階段。','3 種主餐、4 種副餐、2 種飲料：3×4×2＝24。',34]],
+'8-4':[['和不變、差不變','直角三角形兩銳角和 90°；兩人年齡差不隨時間改變。','A 增加 10°，C 就減少 10°。爸爸 29、孩子 1，年齡差 28。',38],['和差求兩量','小數＝(和－差)÷2；大數＝(和＋差)÷2。','蛋糕與果汁共 240 元，差 100 元：小數 70，大數 170。',46],['移轉平均','從較多量移給較少量，每移 1 單位差減少 2；移轉量＝差÷2。','12 顆與 8 顆：(12－8)÷2＝2。',48],['反推原量','原差＝移轉量×2，再用已知量加或減原差。','姐姐 30 張，給弟弟 4 張後相等，弟弟原有 30－8＝22 張。',51]]
+};
+const startOriginal=ORIGINALS.length;
+PRACTICE.forEach(([sec,level,i,v],j)=>{let m=MODELS[i],g=m.generate(v);QUESTIONS.push({...ORIGINALS[i],...g,sec:'練習專區',page:'自編',title:sec+' '+level+'｜'+m.concept.split('：')[0],sourceModel:i,practiceSec:sec,level,preset:v})});
+const sourceFor=i=>QUESTIONS[i].sourceModel??i;
+let practiceFilter='8-1',levelFilter='基礎',notes=false,values=[],custom=false;
+const defaultValues=i=>QUESTIONS[i].preset??MODELS[sourceFor(i)].fields.map(f=>f.value);
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+function currentModel(){return MODELS[sourceFor(idx)]}
+function applyVariant(v){let m=currentModel(),g=m.generate(v);Object.assign(QUESTIONS[idx],g);values=v;custom=true;opened=[false,false,false,false];marked.clear();param=null;render();$('checkResult').textContent='';$('checkResult').className='';}
+function normalise(s){return String(s).trim().replace(/[，、；;\s]+/g,',').replace(/公分|公尺|公克|毫升|歲|元|顆|根|張|種|個|朵|盞|排|度|°/g,'').replace(/^第/,'').replace(/,+$/,'')}
+function oldAnswerCheck(){let expected=QUESTIONS[idx].check;if(!expected){$('checkResult').textContent='本題包含觀察或說明，請老師開啟解說進行口頭檢核。';return}let inputs=$('answerEntry').value;if(!inputs.trim()){$('checkResult').textContent='請先輸入答案。';return}let a=normalise(inputs),b=normalise(expected.join(','));let ok=a===b;$('checkResult').textContent=ok?'🌟 答對了！':'再想想！可先打開提示，答案仍保持隱藏。';$('checkResult').style.color=ok?'#216747':'#9a5b28'}
+function renderExtra(){if(notes)return;resetAssessment();let q=QUESTIONS[idx],m=currentModel();$('concept').textContent='這題用到的概念：'+m.concept;$('paramFields').innerHTML=m.fields.map((f,j)=>'<label>'+escapeHtml(f.label)+'<input type="number" data-param="'+j+'" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+values[j]+'"></label>').join('');$('paramError').textContent='';$('answerEntry').value='';$('checkResult').textContent='';$('checkResult').className='';$('answerEntry').placeholder=q.check&&q.check.length>1?'依題目順序輸入，以逗號隔開':'輸入數字或文字答案';$('answerEntry').disabled=!q.check;$('verifyAnswer').disabled=!q.check;$('checkInfo').textContent=(!custom&&idx<startOriginal&&CHECK_PROMPTS[idx])?CHECK_PROMPTS[idx]+' 可隨時開啟逐步引導，答錯時也會自動進入。':q.check?('填入答案後，點擊檢核；可隨時開啟逐步引導，答錯時也會自動進入。'+(q.check.length>1?' 多個答案依題目順序，以逗號分隔。':'')):'觀察／說明題，可隨時開啟逐步引導並由老師口頭檢核；亦可改數值生成可檢核題。';$('restore').textContent=q.sourceModel!==undefined?'還原練習預設數值':'還原課本原題';$('paramStatus').textContent=custom?'已套用自訂數值':'預設題目';
+if(q.sec==='練習專區')$('qlist').innerHTML='<div class="filters">'+Object.keys(CONCEPTS).map(s=>'<button data-practice-sec="'+s+'" class="'+(practiceFilter===s?'active':'')+'">'+s+'</button>').join('')+'</div><div class="filters">'+['基礎','進階'].map(l=>'<button data-level="'+l+'" class="'+(levelFilter===l?'active':'')+'">'+l+'</button>').join('')+'</div>'+QUESTIONS.map((v,i)=>v.practiceSec===practiceFilter&&v.level===levelFilter?'<button data-index="'+i+'" class="'+(i===idx?'active':'')+'">'+escapeHtml(v.title)+'</button>':'').join('');
+}
+const CHALLENGE_MAP={0:9,6:13,11:11,14:14,18:18,20:58,23:23,25:25,27:27,28:28,31:31,34:34,38:38,46:47,48:53,51:52};
+const NOTE_BULLETS={
+0:['封閉圖形沒有起點或終點的差別。','物件數＝間隔數。','求間隔長：周長÷間隔數。'],
+6:['兩端都放：間隔數＋1。','只有一端放：物件數＝間隔數。','兩端都不放：間隔數－1。','先計算總長÷間隔長。'],
+11:['先判斷端點條件。','兩端都放：間隔數＝物件數－1；兩端不放：間隔數＝物件數＋1。','間隔長＝總長÷間隔數。'],
+14:['後編號－前編號＝間隔數。','總間隔長＝間隔數×每段長。','不是數物件的個數。'],
+18:['找最小的重複單位。','序號÷每組個數，利用餘數找組內順序。','餘數 0 代表組內最後一個。'],
+20:['每橫排座位數是除數。','有餘數：商＋1；餘數 0：排數就是商。','餘數對照第一排位置，不是由左至右數。'],
+23:['第一個正方形 4 根，以後每多一個加 3 根。','方法一：4＋3×(個數－1)。','方法二：1＋3×個數。','方法三：上下共 2×個數、直邊個數＋1。'],
+25:['四個角會重複計算。','空心正方形：每邊個數×4－4。','另一方法：(每邊個數－1)×4。','空心正三角形：(每邊個數－1)×3。'],
+27:['只從其中一類選一項。','各類選項數量相加。','別把「擇一」誤判成「各選一」。'],
+28:['依個位奇偶條件分類。','十位不能是 0，數字不能重複。','每類完整列舉再相加。'],
+31:['每類各選一項，且可以自由搭配。','種類數相乘。','也能畫樹狀圖或表格，避免重複遺漏。'],
+34:['先找每一階段的選擇數量。','前兩類相乘，再乘下一階段。','必經點可將路線分成不同階段。'],
+38:['和不變：直角三角形兩銳角和為 90°。','一角增加多少，另一角減少多少。','差不變：同時增加或減少相同數量，差不變。'],
+46:['先確認兩量的和與差。','小數＝(和－差)÷2。','大數＝(和＋差)÷2。','驗算：兩數相加等於和，相減等於差。'],
+48:['由較多量移給較少量。','移轉 1 單位，差會減少 2 單位。','移轉量＝原差÷2；也可先求平均。'],
+51:['相等之前的差＝移轉量×2。','原本較少量＝已知較大量－原差。','原本較大量＝已知較少量＋原差。']
+};
+function renderNotes(){notes=true;closeGuide(false);$('lessonMain').hidden=true;$('notesMain').hidden=false;$('notesMain').innerHTML='<div class="question"><span class="pill">單元重點整理</span><h2>我的數學重點筆記</h2><p>用不同顏色辨識重點、公式與易錯觀念，再挑戰對應進階題。</p><div class="noteLegend"><span>● 概念</span><span>● 公式／方法</span><span>● 易錯／補充</span></div></div>'+Object.entries(CONCEPTS).map(([s,items])=>'<section class="panel notesSection"><h2>'+names[s]+'</h2><div class="notesGrid">'+items.map(([title,rule,example,i])=>{let challenge=QUESTIONS.findIndex(q=>q.practiceSec===s&&q.level==='進階'&&q.sourceModel===CHALLENGE_MAP[i]);return '<article class="noteCard"><h3>'+title+'</h3><ul class="colorBullets">'+(NOTE_BULLETS[i]||[rule]).map((b,k)=>'<li class="noteColor'+Math.min(k,2)+'">'+escapeHtml(b)+'</li>').join('')+'</ul><details><summary>顯示課本例題解說</summary><p>'+example+'</p></details><div class="noteActions"><button data-note-question="'+i+'">互動例題</button><button class="primary" data-note-question="'+challenge+'">進階挑戰</button></div></article>'}).join('')+'</div></section>').join('');$('qlist').innerHTML=Object.keys(CONCEPTS).map(s=>'<button data-note-scroll="'+s+'">'+names[s]+'</button>').join('');$('sections').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.sec==='重點整理'))}
+function openPractice(sec=practiceFilter,level=levelFilter){practiceFilter=sec;levelFilter=level;go(QUESTIONS.findIndex(q=>q.practiceSec===sec&&q.level===level))}
+
+</script><script>
+// Student-facing prompts: one concrete question per picture and step.
+const pictureTitles={
+ circle:['沿著一圈，有哪些物件？','兩個物件之間，有幾段空隙？','每個物件配一段空隙，怎麼算？','從起點數回起點，有漏掉嗎？'],
+ line:['看看這條線的兩端有什麼？','物件和物件之間有哪些間隔？','兩端的情況會讓數量加一還是減一？','重新數一次，兩端都有算對嗎？'],
+ range:['要從第幾個數到第幾個？','這兩個編號之間有幾段距離？','先求段數，再求總長','用每段長乘段數，檢查總長'],
+ pattern:['哪些圖案一直重複出現？','每次重複的圖案有幾個？','除完後剩下的數，代表哪個位置？','對照第一組，找對圖案了嗎？'],
+ train:['每一橫排有幾個座位？','前面有幾排完整的座位？','剩下的號碼在一排的第幾個位置？','對照第一排，座位靠窗還是走道？'],
+ bus:['一排有幾個座位？','有幾排完整的座位？','餘數對應第一排的哪個位置？','是單人座還是雙人座？靠窗嗎？'],
+ sticks:['第一個正方形有幾根棉花棒？','哪一條邊被兩個正方形共用？','每多一個正方形，需要再加幾根？','把橫的和直的分開數，結果相同嗎？'],
+ hollow:['空心正方形的花片排在哪裡？','哪四個角會被數到兩次？','每邊只算一個角，怎麼計算？','先數四邊再扣掉重複的角'],
+ triangle:['空心三角形的物件排在哪裡？','哪些角會被兩條邊一起數到？','每邊少數一個角，怎麼計算？','用三條邊和三個角再檢查一次'],
+ digits:['手上有哪些數字卡？','哪些數字能放在個位？','個位選好了，十位還可以選什麼？','每種排法都有數到嗎？'],
+ choices:['有哪些不同種類的選項？','只選一樣，要加還是乘？','把每一類的數量加起來','逐類數一數，有沒有漏掉？'],
+ combo:['第一類和第二類有哪些選項？','選好第一類的一樣，能搭配哪些？','每一組都這樣搭配，怎麼算？','逐組檢查，有沒有重複或遺漏？'],
+ meal:['一份套餐要選哪幾類食物？','先選主餐，可以搭配哪些副餐？','主餐、副餐、飲料各選一種，怎麼算？','每一種套餐都數到了嗎？'],
+ food:['一份餐點要選哪幾類食物？','一種羹可以搭配哪些麵？','再加上青菜，一共有多少種搭配？','每種搭配都有數到嗎？'],
+ routes:['這趟路分成哪幾段？','每一段有幾條路可以選？','每段選一條，有多少種走法？','沿著每一段檢查，有漏掉路線嗎？'],
+ angles:['找找看：哪個角是直角？','剩下兩個角加起來是多少？','一個角變大，另一個角怎麼變？','兩個銳角加起來還是 90 度嗎？'],
+ age:['爸爸和孩子一開始各幾歲？','同時過了一年，兩人怎麼變？','年齡的差會跟著改變嗎？','再算一次年齡差，還是一樣嗎？'],
+ prices:['每種餐點原本多少錢？','升級套餐都增加多少錢？','原價加上增加的錢，怎麼算？','套餐減掉單點，差一樣嗎？'],
+ bars:['哪一個數量比較多？','多出來的部分在哪裡？','去掉多出的部分，怎麼平分？','把兩個數相加、相減，符合題意嗎？'],
+ rect:['長方形一圈有哪些邊？','長比寬多出多少？','先求一條長加一條寬，再怎麼分？','兩條長加兩條寬，符合原周長嗎？'],
+ transfer:['誰比較多？誰比較少？','兩人的數量相差多少？','把多出來的部分分成兩半','移動之後，兩人真的一樣多嗎？'],
+ inverse:['移動前，哪個數量比較多？','一方給出，另一方收到，會怎麼變？','原本的差是移動量的幾倍？','把數量移回去檢查，是否符合題目？']
+};
+function guidePictureTitle(q,level){
+ const type=q.visual.split(',')[0];
+ if(type==='train'&&(q.visual.includes(',fill')||sourceFor(idx)===19))return ['每排有幾個座位？','同一欄往下一排增加多少？','怎麼推算出指定排的座號？','從上一排加一排的座位數，檢查座號'][level-1];
+ if(type==='bars'&&q.visual.endsWith(',?'))return ['哪個價格比較高？','多出的價錢在哪裡？','怎麼把兩個價格的關係寫成算式？','用兩個價格的差來檢查'][level-1];
+ return (pictureTitles[type]||['看圖找出已知條件','圖中有哪些關係？','試著寫成算式','檢查自己的答案'])[level-1];
+}
+const pictureLegends={
+ circle:['物件的位置','兩個物件間的空隙','開始數的位置'],line:['放物件的位置','一段一段的間隔','要注意的兩端'],range:['物件的編號','編號之間的距離','起點和終點'],
+ pattern:['重複的圖案','一組重複的圖案','分組的算式'],train:['座位號碼','完整的一排排座位','要找的座位同一欄'],bus:['座位號碼','完整的一排排座位','要找的座位同一欄'],
+ sticks:['第一個正方形','兩個圖形共用的邊','每次新增的部分'],hollow:['外框的物件','容易數兩次的角','不重複的數法'],triangle:['外框的物件','容易數兩次的角','每邊的數法'],
+ digits:['所有數字卡','符合條件的個位','可以配對的十位'],choices:['各類選項','其中一類','把各類數量加起來'],combo:['各類選項','先選的一項','可以搭配的選項'],meal:['各類食物','先選的類別','其他可搭配食物'],food:['各類食物','先選的類別','其他可搭配食物'],routes:['各段路線','先選的一段','各段的搭配'],
+ angles:['原本的角','其中一個銳角','另一個銳角'],age:['原本的年齡','一起增加的年數','不變的年齡差'],prices:['原價','增加的價錢','算出的新價格'],bars:['原本的數量','多出來的部分','可以平分的部分'],rect:['原本的長與寬','長比寬多的部分','一起平分的部分'],transfer:['原本的數量','相差的部分','需要平分的部分'],inverse:['原本的數量','兩人相差的部分','移動的數量']
+};
+
+</script><script>
+// A second, more concrete scaffold triggered only by an incorrect checked field.
+const retryMessages={
+ circle:['先從一顆開始，沿著外圈逐一數藍色物件；回到起點就停止。','看框起來的相鄰兩點和中間的線，每個點只配往下一點的那一段。','沿著外圈數間隔，最後連回第一個點的那一段也不能漏掉。'],
+ line:['只看兩端的框：有藍色物件才算，空白或打叉的端點不算物件。','數框起來的橘色線段，不要把圓點當作間隔。','比較兩端的情況與中間的間隔，想想需要增加、減少，還是不變。'],
+ range:['看被框出的起訖編號，不是從第1個開始算。','看兩個編號之間的線段，想想末號減去起號。','先算框內的間隔數，再乘題目給的每段長。'],
+ pattern:['先看被框出的第一組，在圖案重新出現之前停下來。','看兩個完整組的邊界，找出每組相同的圖案順序。','把指定序號按完整組分開，檢查商和剩下的數。'],
+ train:['只數第一橫排的座位框，中間走道不是座位。','看框內完整的橫排，省略號代表中間仍有完整排；目標排若未滿不能算進商。','看目標座位和第一排的同欄位置，餘數為0時對應組內最後一號。'],
+ bus:['只數第一橫排的座位，走道不算。','分出完整的橫排，再看是否還有剩下的座號。','對照框起來的同欄位置，餘數是號碼順序，不是從左邊數的順序。'],
+ sticks:['只數框內第一個正方形的上下左右四邊，不要數第二個。','看被框出的共同直邊，它同時屬於兩個正方形，只能算一次。','看新增的上、下、右三邊；原本的共同邊已經算過。再把第一個與新增部分合起來。'],
+ hollow:['沿著框出的外圍看，數的是邊，不是內部空白。','注意每個框出的角同時接著兩條邊，分開數邊就會重複。','沿框起來的一邊想想，每邊只計一個角，避免重複。'],
+ triangle:['沿著框出的三角形外圍觀察每一條邊。','注意圈起來的角同時屬於相鄰兩條邊。','將總數按三條邊分組，再想想每邊還要補回哪個角。'],
+ digits:['只數框中的原始數字卡，不是可排列的二位數。','看圖中依奇偶條件選出的個位卡；零可以當偶數個位。','看每個個位的搭配組，不可用0當十位，也不能使用同一張卡。'],
+ choices:['只數框中的第一類選項。','這題只選一樣，不是每類都選；找出應用的運算。','把框出的各類依序合併，每個選項只數一次。'],
+ combo:['只數第一類框中的選項。','看第一類每個選項都能搭配第二類的每個選項。','按類別數量逐組搭配，注意不是把兩類直接相加。'],
+ meal:['先數框中的主餐選項。','每類各選一樣，主餐可以與所有副餐及飲料搭配。','將各類選項數依序相乘，不要漏掉任一類。'],
+ food:['先數框中的第一類選項。','每一種羹都可以搭配不同麵與青菜。','依序計算每類選項的搭配數。'],
+ routes:['先數框中的第一段路線。','各段各走一條，前一段的每種選擇都能搭配下一段。','依序計算各段走法的組合，不要漏掉任何一段。'],
+ angles:['看看框出的直角記號，不是旁邊的銳角。','看下方兩色的線段合起來正好是一個直角，想想內角和減掉直角。','比較兩色線段：總長固定，一邊增加時另一邊如何改變？'],
+ age:['讀出框內兩個人原本的年齡，不要把後來的年齡填入。','看兩人一起增加的相同年數，每過一年各增加一歲。','比較原本兩個年齡，將較大的減去較小的。'],
+ prices:['只看框中的第一種餐點原價。','看第一種餐點後面增加的價錢，不是套餐總價。','把原價與增加的價錢合起來，別把加價當成新價格。'],
+ bars:['比較兩條線段，注意誰的線段多出一部分。','只看被框出的額外線段，它表示兩量的差。','先扣掉多出的差，再看框出的兩份相同部分；將剩餘量平分。'],
+ rect:['先看長方形的四邊，不是只有一條長和一條寬。','只看被框起來的多出部分，那是長和寬的差。','周長先除以2，再去掉差並平分；不要直接用整個周長減差。'],
+ transfer:['比較框中的兩個原有數量，分辨誰較多、誰較少。','看多出來的一段，先用較大量減較小量。','看差量被分成兩半：一方減少，另一方增加，不能把全部差都移過去。'],
+ inverse:['只看圖中題目給的原有數量，不是移轉後的數量。','看兩人之間移轉的量；一方增加時，另一方也會減少同樣數量。','移轉一份會使兩量的差變兩份；先找原差，再依方向加或減。']
+};
+function retryHint(q,level,wrong){
+ if(!wrong?.length)return '';
+ if(level===4)return '先別急著看完整解法。重新檢查框中的數量關係與驗算方式，再把答案填一次。';
+ const t=q.visual.split(',')[0];let msg=(retryMessages[t]||['重新找出圖中的已知條件。','比較圖中的數量關係。','依照圖示重新列式。'])[level-1];
+ if(t==='train'&&sourceFor(idx)===19&&level===3)msg='先看前一排的座號，再往下一排增加每排座位數；找指定排最小的座號。';
+ if(t==='bars'&&q.visual.endsWith(',?')&&level===3)msg='比較較大量與較小量，只需要把多出的差加回來。';
+ if(t==='circle'&&[9,10].includes(sourceFor(idx))&&level===3)msg='框起的外圈是間隔；把題目給的周長平均分給這些間隔，求每段長。';
+ return msg;
+}
+
+</script><script>
+// Purpose-built progressive diagrams; independent of teacher markings and sliders.
+function guideDiagram(q,level,wrong=[]){
+  const a=q.visual.split(','),t=a[0],v=values||[],source=sourceFor(idx);
+  const C={blue:'#235c88',blueFill:'#e8f1f8',orange:'#985013',orangeFill:'#fff0dc',green:'#285f45',greenFill:'#e8f2e9',neutral:'#aebcb6',ink:'#253b3a'};
+  const esc=escapeHtml, N=(i,d)=>Number.isFinite(+a[i])&&a[i]!==''?+a[i]:d;
+  const active=level>=2,third=level>=3, retry=wrong.length>0; const miss=i=>retry&&wrong.includes(i);
+  const line=(x,y,X,Y,c=C.neutral,w=3,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
+  const label=(x,y,s,c=C.ink,size=16)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="middle" font-weight="650">'+esc(String(s))+'</text>';
+  const rect=(x,y,w,h,fill='#f5f8fc',stroke=C.neutral)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+  const dot=(x,y,fill=C.blueFill,stroke=C.blue,r=8)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';
+  // A visible dashed outline (not just colour), plus a small pointer, highlights the relevant region.
+  const frame=(x,y,w,h,round=7)=>retry?'<rect class="retry-outline" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+round+'" fill="#fce2e7" fill-opacity=".12" stroke="#b64664" stroke-width="3" stroke-dasharray="7 4" pointer-events="none"/>':'';
+  const ring=(x,y,r)=>retry?'<circle class="retry-outline" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#b64664" stroke-width="3" stroke-dasharray="6 3" pointer-events="none"/>':'';
+  const svg=(b,h=185)=>'<svg viewBox="0 0 420 '+h+'" role="img" aria-label="第 '+level+' 層提示圖解" xmlns="http://www.w3.org/2000/svg">'+b+'</svg>';
+  const chip=(s,c='blue')=>'<span class="gv-chip gv-'+c+'">'+esc(String(s))+'</span>';
+  const group=(title,content,focus=false)=>'<div class="gv-group '+(retry&&focus?'retry-group':'')+'"><b>'+esc(title)+'</b><div class="gv-chips">'+content+'</div></div>';
+  let b='',caption='',formula='',html='';
+  if(t==='circle'||t==='line'||t==='range'){
+    let circle=t==='circle',range=t==='range',n=circle?N(1,8):range?N(2,16)-N(1,6):N(1,6),mode=range?'both':a[2],emoji=circle?a[2]:a[3];
+    if(circle){
+      let pt=i=>[210+74*Math.cos(i*2*Math.PI/n-Math.PI/2),100+74*Math.sin(i*2*Math.PI/n-Math.PI/2)];
+      for(let i=0;i<n;i++){let [x,y]=pt(i),[X,Y]=pt((i+1)%n);b+=line(x,y,X,Y,active?C.orange:C.neutral,active?4:2);}
+      for(let i=0;i<n;i++){let [x,y]=pt(i);b+=dot(x,y,i===0&&active?C.greenFill:C.blueFill,i===0&&active?C.green:C.blue,n>20?4:8);}
+      b+=label(210,97,level===1?'沿著圓周觀察':third?'一點對應一段':'最後一段也接回起點',third?C.green:C.ink,15);
+      b+=label(210,119,level===1?'物件在哪裡？':third?'沒有多出的端點':'橘色＝間隔',active?C.orange:C.blue,14);
+      caption=['找出藍色物件，從其中一個出發。','橘色連線標示物件之間的空隙；最後一段也要算。','綠色起點提示：每個物件對應下一段間隔。','沿一整圈重新檢查，不重複也不遺漏。'][level-1];
+      formula='封閉圖形：物件數＝間隔數；周長＝間隔數×每段長';
+      if(retry){if(level===2){let [x,y]=pt(0),[X,Y]=pt(1);b+=ring(x,y,13)+ring(X,Y,13)+line(x,y,X,Y,'#b64664',5,'5 4');}else b+=ring(210,100,88);}
+      html=svg(b,195);
+    }else{
+      let x=i=>22+376*i/n;
+      for(let i=0;i<n;i++){b+=line(x(i)+2,75,x(i+1)-2,75,active?C.orange:C.neutral,active?5:3);if(active&&n<=12)b+=label((x(i)+x(i+1))/2,102,i+1,C.orange,12);}
+      for(let i=0;i<=n;i++){let present=(i>0&&i<n)||(i===0&&mode==='both')||(i===n&&mode!=='none');let edge=i===0||i===n;b+=dot(x(i),75,present?C.blueFill:'#fff',edge&&active?C.green:present?C.blue:C.neutral,n>20?4:7);if(!present&&edge)b+=line(x(i)-5,70,x(i)+5,80,C.orange,2);if(range&&(edge||n<=10))b+=label(x(i),53,N(1,0)+i,C.blue,12);}
+      b+=label(22,131,range?'起號':'起點',C.green,12)+label(398,131,range?'末號':'終點',C.green,12);
+      if(third)b+=line(22,145,398,145,C.green,3)+label(210,165,range?'後號－前號＝間隔數':'依兩端條件調整物件數',C.green,14);
+      caption=level===1?'先看藍色物件及兩端是否放置。':level===2?'橘色線段是間隔，綠色外框是端點。':level===3?'根據端點條件，建立間隔與物件的數量關係。':'逐段回數，並檢查起點、終點是否符合題意。';
+      formula=range?'（末號－起號）×每段長＝＿＿':mode==='both'?'物件數＝間隔數＋1':mode==='none'?'物件數＝間隔數－1':'物件數＝間隔數';
+      if(retry){if(range&&level===1){if(miss(0))b+=frame(4,37,36,52);if(miss(1))b+=frame(380,37,36,52);}else if(!range&&level===1)b+=frame(4,58,36,35)+frame(380,58,36,35);else if(level===2)b+=frame(12,61,396,51);else b+=frame(10,60,400,51);}
+      html=svg(b,180);
+    }
+  }else if(t==='pattern'){
+    let n=N(1,3),k=source===18?v[1]:null,symbols=['▲','●','▼','◆','★','■'],w=380/(2*n);
+    for(let i=0;i<2*n;i++){let x=20+i*w;b+=rect(x+2,52,w-4,38,active&&Math.floor(i/n)===0?C.orangeFill:C.blueFill,active&&Math.floor(i/n)===0?C.orange:C.blue)+label(x+w/2,77,symbols[i%n],C.blue,19);}
+    if(active){for(let j=0;j<2;j++)b+=line(22+j*n*w,99,18+(j+1)*n*w,99,C.orange,3)+label(20+(j+.5)*n*w,119,'第 '+(j+1)+' 組',C.orange,13);}
+    if(third)b+=label(210,151,k?'指定序號 '+k+' ÷ '+n+' ＝ ＿＿ … ＿＿':'最小重複單位＝＿＿個',C.green,16);
+    if(retry){b+=frame(18,45,n*w+4,53);if(level>=2)b+=frame(18+n*w,45,n*w+4,53);if(level===3)b+=frame(38,130,344,32);}
+    html=svg(b,170);caption=level===1?'比較圖案出現的順序。':level===2?'橘框圈出第一個完整循環，與下一組對照。':level===3?'利用每組數量分組，餘數決定組內位置。':'餘數為 0 時要對照每組最後一個。';formula=k?k+' ÷ '+n+' ＝ ＿＿ … ＿＿':'找出第一個再次出現的圖案';
+  }else if(t==='train'||t==='bus'){
+    let per=t==='train'?4:3,target=N(1,27),fill=a[2]==='fill'||source===19,order=per===4?[1,3,0,4,2]:[2,3,0,1],row=Math.ceil(target/per),first=Math.max(0,row-3),last=Math.max(3,row),rows=[...new Set([0,...Array.from({length:last-first},(_,i)=>first+i)])],rh=31;
+    let x=j=>58+j*72,width=53,h=65+rows.length*rh;
+    b+=label(x(order.indexOf(0))+width/2,19,'走道',C.ink,13);
+    rows.forEach((r,ri)=>{let y=29+ri*rh;if(ri>0&&r-rows[ri-1]>1)b+=label(25,y-3,'⋮',C.ink,15);
+      b+=label(28,y+19,(r+1)+'排',C.ink,12);
+      order.forEach((j,k)=>{if(!j)return;let seat=r*per+j,isTarget=seat===target&&!fill,complete=r<row-1,focus=third&&!fill&&j===(target%per||per);let bg=focus?C.greenFill:active&&complete?C.orangeFill:C.blueFill,stroke=focus?C.green:active&&complete?C.orange:C.blue;
+        b+=rect(x(k),y,width,25,bg,isTarget?C.green:stroke)+label(x(k)+width/2,y+18,fill&&r===row-1?'？':seat,isTarget?C.green:C.ink,14);});
+    });
+    if(active)b+=label(210,h-10,third?'綠色同欄：對照第一排的組內位置':'橘色為完整排；每排 '+per+' 個',third?C.green:C.orange,14);
+    if(retry){if(level===1)b+=frame(51,25,355,33);else if(level===2){rows.forEach((r,ri)=>{if(r<(fill?row-1:Math.floor(target/per)))b+=frame(52,25+ri*rh,353,32);});if(!rows.some(r=>r<(fill?row-1:Math.floor(target/per))))b+=frame(51,25,355,33);}else if(fill){let ri=rows.indexOf(row-1);if(ri>=0)b+=frame(51,25+ri*rh,355,33);}else{let col=order.indexOf(target%per||per),ri=rows.indexOf(row-1);b+=frame(x(col)-4,25,width+8,33);if(ri>=0)b+=frame(x(col)-4,25+ri*rh,width+8,33);}}
+    html=svg(b,h);caption=level===1?'先觀察橫排有幾個座位、走道在哪。':level===2?'橘色標示前面的完整排，省略的排也要計入。':level===3?'用餘數對照第一排的相同欄位；餘 0 就找組內最後一號。':'檢查排數：餘數不為 0 才把商加 1。';formula=fill?'（指定排數－1）×每排數＋組內序號':target+' ÷ '+per+' ＝ ＿＿ … ＿＿';
+  }else if(t==='sticks'){
+    let n=N(1,3),k=Math.min(level===2?Math.max(n,2):n,9),dx=Math.min(48,365/k),x=24,y=60;
+    for(let i=0;i<k;i++){let color=i===0?C.blue:third?C.green:C.neutral;for(let dy of [0,dx])b+=line(x+i*dx,y+dy,x+(i+1)*dx,y+dy,color,5);b+=line(x+(i+1)*dx,y,x+(i+1)*dx,y+dx,active&&i<k-1?C.orange:color,5);}
+    b+=line(x,y,x,y+dx,C.blue,5);if(n>k)b+=label(408,y+dx/2,'…',C.ink,18);
+    if(active)b+=label(210,35,'橘＝相鄰兩個正方形共用的邊',C.orange,15);
+    if(third)b+=label(210,y+dx+34,'第一個 4 根，其餘每次新增 3 根',C.green,15);
+    if(retry){if(level===1)b+=frame(x-7,y-7,dx+14,dx+14);else if(level===2)b+=frame(x+dx-8,y-8,16,dx+16);else{if(miss(0))b+=frame(n===1?x-5:x+dx-5,y-8,dx+13,dx+16);if(miss(1))b+=frame(x-7,y-8,k*dx+14,dx+16);}}
+    html=svg(b,155)+(level===2&&n===1?'<p class="gv-caption">兩個正方形的示意例：用來觀察共用邊。</p>':'');caption=level===1?'藍色標示第一個正方形，先數它的四條邊。':level===2?'橘色標示共用邊；不能再次計入。':level===3?'將第一個與每次增加的部分分組計算。':'可以改用水平邊與垂直邊分開數來驗算。';formula='4＋3×（正方形個數－1）＝＿＿';
+  }else if(t==='hollow'||t==='triangle'){
+    let tri=t==='triangle',n=N(1,5),k=Math.min(n,12),vertices=tri?[[210,22],[65,152],[355,152]]:[[105,24],[315,24],[315,164],[105,164]];
+    vertices.forEach(([x,y],i)=>{let [X,Y]=vertices[(i+1)%vertices.length];b+=line(x,y,X,Y,third?C.green:C.neutral,third?5:2);for(let j=1;j<k-1;j++){let f=j/(k-1);b+=dot(x+(X-x)*f,y+(Y-y)*f,C.blueFill,third?C.green:C.blue,k>8?5:8);}});
+    vertices.forEach(([x,y])=>{b+=dot(x,y,active?C.orangeFill:C.blueFill,active?C.orange:C.blue,10);});
+    if(third)b+=label(210,tri?112:90,'每邊只計一個角',C.green,16);
+    if(retry){if(level===1)b+=frame(tri?48:90,8,tri?324:240,170);else if(level===2)vertices.forEach(([x,y])=>b+=ring(x,y,16));else{let [x,y]=vertices[0],[X,Y]=vertices[1];b+=line(x,y,X,Y,'#b64664',6,'7 4')+ring(x,y,16);}}
+    html=svg(b,190)+(n>k?'<p class="gv-caption">示意圖：每邊實際有 '+n+' 個，圖中省略部分物件。</p>':'');caption=level===1?'沿外框觀察各邊；中間是空心的。':level===2?'橘色標出共用角，每個角都屬於相鄰兩邊。':level===3?'每邊少數一個角，就能避免重複。':'也可以先分別計算每邊，再扣除重複的角。';formula=tri?'總數÷3＋1＝每邊個數':'（每邊個數－1）×4＝＿＿';
+  }else if(t==='digits'){
+    let ds=[...(a[1]||'0358')],odd=a[2]==='odd',ends=ds.filter(d=>+d%2===+odd);
+    html=group('數字卡',ds.map(d=>chip(d,active&&ends.includes(d)?'orange':'blue')).join(''),level===1);
+    if(active)html+=group('個位符合'+(odd?'奇數':'偶數')+'條件',ends.map(d=>chip(d,'orange')).join('')||'無',level===2);
+    if(third)html+=ends.map(d=>group('個位 '+d+'：可搭配的十位',ds.filter(x=>x!=='0'&&x!==d).map(x=>chip(x,'green')).join('')||'無',level===3)).join('');
+    caption=level===1?'先觀察所有數字卡。':level===2?'橘色選出符合奇偶性的個位數。':level===3?'綠色列出可配的十位數：不能為 0，也不能重複。':'按個位分類檢查每組，不重複也不遺漏。';formula='各合法個位的搭配數相加＝＿＿';
+  }else if(['choices','combo','meal','food','routes'].includes(t)){
+    let counts=t==='choices'?[N(1,5),N(2,6),N(3,3)]:t==='combo'?[N(1,1),N(2,4)]:a.length>1?a.slice(1).map(Number):t==='meal'?[3,4,2]:[3,3,2];
+    let labels=t==='choices'?['義大利麵','燉飯','披薩']:t==='combo'?['第一類','第二類']:t==='meal'?['主餐','副餐','飲料']:t==='food'?['羹類','麵條','青菜']:counts.map((_,i)=>'第 '+(i+1)+' 段路線');
+    html=counts.map((n,i)=>group(labels[i],Array.from({length:n},(_,j)=>chip(j+1,active&&i===0?'orange':third?'green':'blue')).join(''),level===1?i===0:level>=2)).join('<div class="gv-operator">'+(active?(t==='choices'?'擇一 ＋':'各選一項 ×'):'')+'</div>');
+    if(third&&t!=='choices')html+=group('示例：固定第一類第 1 項，配第二類每個選項',Array.from({length:counts[1]},(_,j)=>chip('1 配 '+(j+1),'green')).join(''),level===3);
+    caption=level===1?'先分辨有哪些類別及每類選項。':level===2?(t==='choices'?'不同類別擇一，以加法合併。':'每類各選一項，橘色第一組可與下一類搭配。'):level===3?'把各類數量帶入算式；注意擇一或自由搭配。':'用分類列舉或表格重新檢查。';formula=counts.join(t==='choices'?' ＋ ':' × ')+' ＝ ＿＿';
+  }else if(t==='angles'){
+    let ang=(!custom&&idx<startOriginal)?20:N(1,v[0]||35),known=true,dh=Math.min(110,250/Math.tan(ang*Math.PI/180)),dw=dh*Math.tan(ang*Math.PI/180);
+    b+='<path d="M80 '+(145-dh)+'V145H'+(80+dw)+'Z" fill="#f3f8fd" stroke="'+C.blue+'" stroke-width="3"/><path d="M80 '+(145-Math.min(13,dh/3,dw/3))+'h'+Math.min(13,dh/3,dw/3)+'v'+Math.min(13,dh/3,dw/3)+'" fill="none" stroke="'+C.blue+'" stroke-width="2"/>';
+    b+=label(57,143,'90°',C.blue,15)+label(108,Math.max(20,130-dh),known?'A '+ang+'°':'∠A',active?C.orange:C.blue,15)+label(Math.min(372,115+dw),145,'∠C',active?C.green:C.blue,15);
+    if(active)b+=rect(100,163,220,15,C.greenFill,C.green)+rect(100,163,Math.min(220,220*ang/90),15,C.orangeFill,C.orange)+label(210,202,third?'∠A＋∠C＝90°':'兩個銳角組成一個直角',C.green,15);
+    if(retry){if(level===1)b+=frame(35,121,84,35);else b+=frame(92,154,236,34);}
+    html=svg(b,220);caption=level===1?'先辨認固定的直角與兩個銳角。':level===2?'橘、綠代表兩個銳角，合起來固定為 90°。':level===3?'一角增加，另一角減少相同角度。':'把兩角相加，檢查是否等於 90°。';formula='180°－90°＝90°；∠A＋∠C＝90°';
+  }else if(t==='age'||t==='prices'){
+    let age=t==='age',a0=N(1,v[0]||29),b0=N(2,v[1]??1),d=age?a0-b0:N(5,v[4]||80);
+    if(age){html=group('起始年齡',chip('爸爸 '+a0)+chip('孩子 '+b0),level===1);if(active)html+=group('同時經過相同年數',chip('爸爸 ＋ 相同年數','orange')+chip('孩子 ＋ 相同年數','orange'),level===2);if(third)html+=group('年齡差保持不變',chip(a0+' − '+b0+' ＝ ＿＿','green'),level===3);}
+    else{let p=a.length>1?a.slice(1,5).map(Number):[160,180,195,210];html=p.map((x,i)=>group(['豬肉','雞肉','牛肉','海鮮'][i],chip(x)+(active?chip('＋ '+d,'orange'):'')+(third?chip('＝ ＿＿','green'):''),i===0)).join('');}
+    caption=level===1?'藍色是題目給定的起始數量。':level===2?'橘色標示每次相同的增加量。':level===3?'利用固定差找出未知量。':'用減法確認差是否仍然固定。';formula=age?'較大年齡－較小年齡＝固定差':'單點＋固定加價＝套餐';
+  }else if(['bars','rect','transfer','inverse'].includes(t)){
+    let l1,l2,d,total,firstVal='？',secondVal='？',move=null;
+    if(t==='bars'){l1=a[1];l2=a[2];d=N(3,80);total=a[4];}
+    if(t==='rect'){l1='寬';l2='長';d=N(2,v[1]||6);total='半周長';b+=rect(125,12,170,50,C.blueFill,C.blue)+label(210,43,'周長 '+N(1,v[0]||60),C.blue,15);}
+    if(t==='transfer'){l1=a[6];l2=a[5];firstVal=N(2,8);secondVal=N(1,12);d=secondVal-firstVal;move='＿＿';}
+    if(t==='inverse'){let up=a[3]==='up';l1=up?'已知量':'未知量';l2=up?'未知量':'已知量';firstVal=up?N(1,30):'？';secondVal=up?'？':N(1,30);d='移轉量×2';move=N(2,4);}
+    let y=t==='rect'?82:30,x=106,w=145,ex=110,green=third?C.green:C.blue;
+    b+=label(50,y+24,l1,C.ink,14)+rect(x,y,w,34,third?C.greenFill:C.blueFill,green)+label(x+w/2,y+23,firstVal,green,16);
+    b+=label(50,y+77,l2,C.ink,14)+rect(x,y+53,w,34,third?C.greenFill:C.blueFill,green)+label(x+w/2,y+76,secondVal,green,16);
+    b+=rect(x+w,y+53,ex,34,active?C.orangeFill:C.blueFill,active?C.orange:C.blue)+label(x+w+ex/2,y+76,active?String(d):'多出部分',active?C.orange:C.blue,14);
+    if(active)b+=line(x+w,y+52,x+w,y+8,C.orange,2,'5 4');
+    if(third&&move!==null)b+=line(x+w+ex/2,y+51,x+w+ex/2,y+89,C.green,3,'4 4')+label(210,y+113,t==='inverse'?'移轉 '+move+'：一方減，另一方加':'差分兩半；一方減，另一方加',C.green,15);
+    else if(third)b+=label(210,y+113,'相同部分 × 2；多出的差另計',C.green,15);
+    if(total&&total!=='?')b+=label(210,y+137,'兩量合計：'+total,C.blue,15);
+    if(retry){if(level===1){if(t==='rect')b+=frame(120,7,180,60);else{if(t==='transfer'){if(miss(0))b+=frame(x-5,y+48,w+ex+10,44);if(miss(1))b+=frame(x-5,y-5,w+10,44);}else if(t==='inverse'){b+=frame(x-5,a[3]==='up'?y-5:y+48,w+10,44);}else b+=frame(x-5,y-5,w+ex+10,97);}}else if(level===2)b+=frame(x+w-5,y+48,ex+10,44);else if(t==='transfer'||t==='inverse')b+=frame(x+w-5,y+48,ex+10,44);else if(t==='rect'&&miss(0))b+=frame(120,7,180,60);else b+=frame(x-5,y-5,w+10,97);}
+    html=svg(b,y+151);caption=level===1?'先將兩量左端對齊，觀察哪一量較大。':level===2?'橘色部分是兩量的差，藍色是相同部分。':level===3?(move!==null?'差分成兩半，移轉後才能相等。':'先去掉差，把剩餘的相同部分平分。'):'將求出的數量代回，檢查原本的和、差或移轉條件。';formula=t==='bars'&&total==='?'?'較大量＝較小量＋差':t==='transfer'?'（較大量－較小量）÷2＝移轉量':t==='inverse'?'原差＝移轉量×2':t==='rect'?'周長÷2＝長＋寬；（和－差）÷2＝寬':'（和－差）÷2＝較小量';
+  }else{html=group('已知條件',chip('題目提供的數量'))+group('解題關係',chip('比較與列式','green'));caption='依題意觀察數量關係。';formula=q.hint;}
+  if(level===4){
+    const verification={
+      circle:['物件數','間隔數','是否一一對應？'],line:['間隔數','端點增減','檢查物件數'],range:['起點到終點','每段長','檢查總長'],
+      pattern:['完整循環','剩餘位置','對照第一組'],train:['每排數×完整排','剩餘號碼','對照目標號碼'],bus:['每排數×完整排','剩餘號碼','對照目標號碼'],
+      sticks:['上方與下方的邊','全部垂直邊','合計檢查'],hollow:['四條邊計數','扣掉重複四角','檢查總數'],triangle:['三條邊計數','扣掉重複三角','檢查總數'],
+      digits:['合法十位','符合條件個位','列舉不重複'],choices:['逐類列舉','各類數量相加','檢查無遺漏'],combo:['第一類選項','對應第二類','檢查所有搭配'],meal:['主餐搭配副餐','再搭配飲料','檢查每一組'],food:['羹類搭配麵條','再搭配青菜','檢查每一組'],routes:['各段的走法','依序選一條','檢查所有路線'],
+      angles:['銳角 A','銳角 C','合計應為 90°'],age:['爸爸後來年齡','孩子後來年齡','檢查年齡差'],prices:['套餐價格','單點價格','檢查固定差'],
+      bars:['兩個數量','相加與相減','檢查原來條件'],rect:['兩條長與兩條寬','相加','檢查原周長'],transfer:['較多的一方減','較少的一方加','兩量是否相等？'],inverse:['原有兩量','依題目移轉','兩量是否相等？']
+    }[t]||['已知條件','解題過程','檢查結果'];
+    html+='<div class="gv-verify '+(retry?'retry-group':'')+'"><b>換個方法，再算一次</b><div class="gv-verify-flow">'+chip(verification[0],'blue')+'<span aria-hidden="true">・</span>'+chip(verification[1],'orange')+'<span aria-hidden="true">・</span>'+chip(verification[2],'green')+'</div></div>';
+    if(t==='sticks'){
+      const n=N(1,3),k=Math.min(n,9),dx=Math.min(42,360/k);let alt='';
+      for(let i=0;i<k;i++){alt+=line(27+i*dx,27,27+(i+1)*dx,27,C.blue,5)+line(27+i*dx,70,27+(i+1)*dx,70,C.blue,5);}
+      for(let i=0;i<=k;i++)alt+=line(27+i*dx,27,27+i*dx,70,C.orange,5);
+      alt+=label(210,98,'藍色水平邊 ＋ 橘色垂直邊',C.green,15);
+      html+=svg(alt,110);
+    }
+  }
+  return (retry?'<div class="retry-tip" role="status"><strong>再看看框起來的地方</strong><p>'+esc(retryHint(q,level,wrong))+'</p></div>':'')+'<div class="gv-legend">'+(pictureLegends[t]||['題目給的數量','要注意的地方','計算方法']).slice(0,Math.min(level,3)).map((word,i)=>chip(['藍色：','橘色：','綠色：'][i]+word,['blue','orange','green'][i])).join('')+'</div><div class="gv-art">'+html+'</div><p class="gv-caption">'+esc(caption)+'</p>'+(level>=3?'<div class="gv-formula '+(retry&&level===3?'retry-group':'')+'"><b>'+(level===4?'想想怎麼確認答案':'把圖中的關係寫成算式')+'</b><p>'+esc(formula)+'</p></div>':'')+(level===4&&guideModelShown?'<div class="gv-formula gv-result"><b>用題目的數字算算看</b><p>'+esc(q.steps)+'</p></div>':'');
+}
+
+</script><script>
+// An answerable micro-task after each of the first three hints.
+// Values are computed from the current model; original multi-part questions keep their displayed diagram settings.
+function stepTask(q,level){
+ const a=q.visual.split(','),type=a[0],source=sourceFor(idx),original=idx<startOriginal&&!custom,v=values;
+ const N=(i,d)=>a[i]!==undefined&&a[i]!==''&&Number.isFinite(+a[i])?+a[i]:d;
+ const f=(label,answer)=>({label,answer});
+ const pick=(...tasks)=>tasks[level-1];
+ const choose=(label,answer,options)=>({label,answer,options});
+ if(level===4)return null;
+ switch(type){
+ case 'circle':{
+  let n=N(1,8),count=original&&source===1?3:n;
+  return pick([f('這個圖示沿著一圈有幾個物件（點）？',count)],[f('沿一圈數，每個物件對應幾段間隔？',1)],source===9||source===10?[f('周長除以間隔數：每段長是多少？',v[0]/count)]:[f('封閉圖形中，圖示的間隔數是多少？',count)]);
+ }
+ case 'line':{
+  let n=N(1,6),mode=a[2],delta=mode==='both'?1:mode==='none'?-1:0;
+  return pick([f('這條線的兩端共有幾端放物件？',mode==='both'?2:mode==='none'?0:1)],[f('從起點到終點一共有幾個間隔？',n)],[f('依照端點條件，線上應有幾個物件？',n+delta)]);
+ }
+ case 'range':{let s=N(1,6),e=N(2,16);return pick([f('從第幾個開始數？',s),f('數到第幾個？',e)],[f('兩個編號相減，有幾個間隔？',e-s)],[f('間隔數乘以每段長，總長是多少？',(e-s)*v[2])]);}
+ case 'pattern':{let n=N(1,3),k=v[1]||25;return pick([f('第一組有幾種不同圖案？',n)],[f('每幾個圖案就重複一次？',n)],source===18?[f('指定序號除以每組個數，商是多少？',Math.floor(k/n)),f('餘數是多少？',k%n)]:[f('第二組的第一個圖案是全部排列的第幾個？',n+1)]);}
+ case 'train': case 'bus':{let p=type==='train'?4:3,k=N(1,27),fill=source===19;return pick([f('每一橫排有幾個座位？',p)],fill?[f('指定排之前有幾個完整的排？',Math.ceil(k/p)-1)]:[f('座號除以每排數，商是多少？',Math.floor(k/p))],fill?[f('指定排的第一個（最小）座號是多少？',k-p+1)]:[f('座號除以每排數，餘數是多少？',k%p),f('依座號大小排序，在該排是第幾個？',k%p||p)]);}
+ case 'sticks':{let n=N(1,3);return pick([f('第一個正方形需要幾根棉花棒？',4)],[f('兩個相連正方形共用幾條邊？',1)],[f('每多一個正方形需要新增幾根？',3),f('圖中的 '+n+' 個正方形（含省略部分）共需幾根？',3*n+1)]);}
+ case 'hollow':{let n=N(1,3);return pick([f('空心正方形有幾條邊？',4)],[f('四邊分別數一次，會重複數到幾個角？',4)],[f('每邊 '+n+' 個，扣除重複四角後共有幾個？',4*n-4)]);}
+ case 'triangle':{let total=v[0];return pick([f('三角形有幾條邊？',3)],[f('如果每邊各數一次，有幾個角會重複計算？',3)],[f(total+' ÷ 3 ＝？',total/3),f('再加回一個角，每邊共有幾個？',total/3+1)]);}
+ case 'digits':{let ds=[...a[1]].map(Number),odd=a[2]==='odd',ends=ds.filter(d=>d%2===+odd),cases=ends.map(e=>ds.filter(d=>d!==0&&d!==e).length);return pick([f('共有幾張數字卡？',ds.length)],[f('有幾張卡可以當作個位數？',ends.length)],[f('把每一組合法搭配加起來，總共有幾種？',cases.reduce((x,y)=>x+y,0))]);}
+ case 'choices': case 'combo': case 'meal': case 'food': case 'routes':{
+  let counts=type==='choices'||type==='combo'?a.slice(1,type==='choices'?4:3).map(Number):a.length>1?a.slice(1).map(Number):type==='meal'?[3,4,2]:[3,3,2],add=type==='choices';
+  return pick([f('圖中第一類（或第一段）有幾種選項？',counts[0])],[choose('各類的選項應該使用哪個運算？',add?'加法':'乘法',['加法','乘法'])],[f(counts.join(add?' ＋ ':' × ')+' ＝？',add?counts.reduce((x,y)=>x+y,0):counts.reduce((x,y)=>x*y,1))]);
+ }
+ case 'angles':return pick([f('直角是幾度？',90)],[f('三角形內角和減去直角，兩個銳角合計幾度？',90)],[choose('若一個銳角變大，另一個會如何？','變小',['變大','變小','不變'])]);
+ case 'age':{let x=N(1,v[0]),y=N(2,v[1]);return pick([f('爸爸一開始幾歲？',x),f('孩子一開始幾歲？',y)],[f('一起經過一年，兩人各增加幾歲？',1)],[f('兩人年齡相差幾歲？',x-y)]);}
+ case 'prices':{let d=N(5,v[4]||80),p=N(1,v[0]||160);return pick([f('第一種餐點的單點價錢是多少？',p)],[f('升級套餐要再加幾元？',d)],[f('第一種套餐的價錢是多少元？',p+d)]);}
+ case 'bars':{let d=N(3,80),s=N(4,0);return pick([choose('哪一個價格較高？',d===0?'一樣多':a[2],[a[1],a[2],'一樣多'])],[f('兩量相差多少？',d)],s?[f('和減掉差，剩下多少？',s-d),f('平分後，較小量是多少？',(s-d)/2)]:[choose('較大量等於較小量怎麼調整？','加差',['加差','減差'])]);}
+ case 'rect':{let p=N(1,v[0]),d=N(2,v[1]);return pick([f('長方形共有幾條邊？',4)],[f('長比寬多幾公分？',d)],[f('周長 ÷ 2（一長加一寬）是多少？',p/2),f('再去掉差並平分，寬是多少？',(p/2-d)/2)]);}
+ case 'transfer':{let x=N(1,12),y=N(2,8);return pick([f('較多的數量是多少？',x),f('較少的數量是多少？',y)],[f('兩個數量相差多少？',x-y)],[f('把差平分成兩份，應移轉多少？',(x-y)/2)]);}
+ case 'inverse':{let n=N(1,30),m=N(2,4),up=a[3]==='up';return pick([f('題目給出的原有數量是多少？',n)],[f('兩方之間移轉了多少？',m)],[f('原本相差移轉量的兩倍，差是多少？',m*2),f('未知的原有數量是多少？',n+(up?2:-2)*m)]);}
+ default:return null;
+ }
+}
+function microCorrect(field,input){
+ const clean=s=>String(s).normalize('NFKC').trim();
+ if(typeof field.answer==='number')return /^[-+]?\d+(\.\d+)?$/.test(clean(input))&&Number(clean(input))===field.answer;
+ return clean(input)===clean(field.answer);
+}
+const stepPraise=[
+ '很棒！你仔細觀察了圖形，找到了重要的已知條件。',
+ '太好了！你找出了數量之間的關係，離答案又近一步。',
+ '做得真好！你已經能把圖中的規律變成算式了。'
+];
+const finalPraise='答對了！太棒了，你能運用數學概念解決這個問題，繼續保持這份認真的思考！';
+function stepPracticeMarkup(q,level){
+ const task=stepTask(q,level);if(!task)return '';
+ const saved=assessment.micro[level]||{inputs:[],passed:false,feedback:''};
+ return '<section class="micro-card" aria-label="本步驟練習"><div class="micro-heading"><span class="micro-kicker">小任務</span><h3>解開這一步！</h3><p>看完上方提示，先完成這一步，再繼續思考。</p></div><form id="microForm">'+task.map((field,i)=>'<label class="micro-field '+(saved.wrong?.includes(i)?'needs-retry':'')+'" for="micro'+i+'"><span>'+escapeHtml(field.label)+'</span>'+(field.options?'<select id="micro'+i+'" required><option value="">請選擇答案</option>'+field.options.map(x=>'<option value="'+escapeHtml(x)+'" '+(saved.inputs[i]===x?'selected':'')+'>'+escapeHtml(x)+'</option>').join('')+'</select>':'<input id="micro'+i+'" inputmode="numeric" autocomplete="off" placeholder="填入數字" value="'+escapeHtml(saved.inputs[i]||'')+'" required>')+(saved.wrong?.includes(i)?'<small class="retry-field-note">再看看這一格</small>':'')+'</label>').join('')+'<button type="submit" class="primary">檢查這一步</button></form><div id="microFeedback" role="status" class="micro-feedback '+(saved.passed?'micro-success':saved.wrong?.length?'micro-retry':'')+'">'+escapeHtml(saved.feedback||'')+'</div></section>';
+}
+function bindStepPractice(q,level){
+ const task=stepTask(q,level),form=$('microForm');if(!task||!form)return;
+ const save=()=>{let old=assessment.micro[level]||{passed:false,feedback:''},inputs=task.map((_,i)=>$('micro'+i).value);assessment.micro[level]={...old,inputs};return inputs};
+ form.oninput=()=>{save();assessment.micro[level].passed=false;assessment.micro[level].feedback='';$('microFeedback').textContent='';$('microFeedback').className='micro-feedback';refreshGuideStages()};
+ form.onsubmit=e=>{e.preventDefault();let inputs=save(),wrong=task.map((f,i)=>microCorrect(f,inputs[i])?-1:i).filter(i=>i>=0),ok=wrong.length===0,prior=assessment.micro[level];prior.wrong=wrong;prior.passed=ok;GameSound.play(ok?'correct':'retry');prior.feedback=ok?'小任務完成！ '+stepPraise[level-1]:'別急，我們再想一步。圖中已框出需要留意的位置，請依照提醒重新填寫。';const artwork=document.querySelector('.guide-artwork');if(artwork){artwork.innerHTML=guideDiagram(q,level,wrong);playGuideMotion(q,level);if(!ok){const panel=artwork.closest('.guideVisual');if(panel){panel.open=true;panel.scrollIntoView?.({block:'nearest'});}}}task.forEach((f,i)=>{const field=$('micro'+i),label=field?.closest('label');if(!label)return;label.classList.toggle('needs-retry',wrong.includes(i));field.setAttribute('aria-invalid',String(wrong.includes(i)));label.querySelector('.retry-field-note')?.remove();if(wrong.includes(i)){const note=document.createElement('small');note.className='retry-field-note';note.textContent='再看看這一格';label.append(note);}});if(!ok)assessment.wrong++;if($('assessmentStats'))$('assessmentStats').textContent='本題錯誤嘗試 '+assessment.wrong+' 次｜使用引導 '+assessment.used+' 層（本次作答，不保存個資）';$('microFeedback').textContent=prior.feedback;$('microFeedback').className='micro-feedback '+(ok?'micro-success':'micro-retry');refreshGuideStages();};
+}
+
+</script><script>
+// Finite, replayable math animations. Original diagram remains intact after the motion ends.
+let guideAnimations=[];
+function stopGuideMotion(){for(const a of guideAnimations){try{a.cancel()}catch{}}guideAnimations=[];document.querySelectorAll('.motion-token').forEach(e=>e.remove())}
+function playGuideMotion(q,level){
+ stopGuideMotion();const box=document.querySelector('.guide-artwork');if(!box)return;
+ const status=$('motionStatus');if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(status)status.textContent='已依裝置設定顯示靜態圖示。';return}
+ const type=q.visual.split(',')[0],art=box.querySelector('.gv-art'),svg=art?.querySelector('svg');if(!art)return;
+ const duration=420, maxDelay=1800;
+ const animate=(el,frames,delay=0,d=duration)=>{if(!el?.animate)return;let a=el.animate(frames,{duration:d,delay:Math.min(delay,maxDelay),easing:'ease-out',fill:'backwards'});guideAnimations.push(a)};
+ const arrive=(el,i=0)=>animate(el,[{opacity:.18},{opacity:1}],i*125);
+ const draw=(el,i=0)=>{if(!el?.getTotalLength){arrive(el,i);return}let len=el.getTotalLength();if(!len){arrive(el,i);return}animate(el,[{strokeDasharray:len+' '+len,strokeDashoffset:len,opacity:.6},{strokeDasharray:len+' '+len,strokeDashoffset:0,opacity:1}],i*100,440)};
+ const pulse=(el,i=0)=>animate(el,[{opacity:1},{opacity:.25},{opacity:1}],i*90,650);
+ const all=(sel)=>svg?[...svg.querySelectorAll(sel)].filter(e=>!e.classList.contains('retry-outline')):[];
+ const seq=(items,fn)=>items.forEach((el,i)=>fn(el,Math.round(i*Math.min(1,13/Math.max(1,items.length)))));
+ if(svg){
+   const lines=all('line'),circles=all('circle'),rects=all('rect'),paths=all('path');
+   if(type==='circle'){if(level===1)seq(circles,arrive);else{seq(lines,draw);if(level===3)seq(circles, pulse)}}
+   else if(type==='line'||type==='range'){if(level===1)seq(circles,arrive);else{seq(lines,draw);if(level>=3)seq(circles.filter((_,i)=>i===0||i===circles.length-1),pulse)}}
+   else if(type==='train'||type==='bus'){let rows=[...new Set(rects.map(e=>e.getAttribute('y')))];rows.forEach((y,i)=>rects.filter(e=>e.getAttribute('y')===y).forEach(e=>arrive(e,i*2)));if(level>=3)seq(rects.filter(e=>e.getAttribute('fill')==='#e8f2e9'),pulse)}
+   else if(type==='sticks'){if(level===1)seq(lines.slice(0,3).concat(lines.slice(-1)),draw);else if(level===2)seq(lines.filter(e=>e.getAttribute('stroke')==='#985013'),pulse);else seq(lines,draw)}
+   else if(type==='hollow'||type==='triangle'){seq(level===2?circles.filter(e=>e.getAttribute('stroke')==='#985013'):lines,level===2?pulse:draw);if(level!==2)seq(circles,arrive)}
+   else if(type==='pattern'){seq(rects,arrive);if(level>=2)seq(lines,draw)}
+   else if(type==='angles'){seq(paths,draw);seq(rects,arrive);if(level>=3)seq(rects,pulse)}
+   else if(['bars','rect','transfer','inverse'].includes(type)){seq(rects,arrive);seq(lines,draw);
+    // A single token shows direction only, not the numeric answer. It disappears when motion ends.
+    if(level>=3&&type==='transfer'){const token=document.createElementNS('http://www.w3.org/2000/svg','circle');token.setAttribute('class','motion-token');token.setAttribute('cx','305');token.setAttribute('cy','100');token.setAttribute('r','8');token.setAttribute('fill','#ca7b21');token.setAttribute('stroke','#fff');token.setAttribute('stroke-width','2');svg.append(token);animate(token,[{opacity:0,transform:'translate(0px,0px)'},{opacity:1,transform:'translate(0px,0px)',offset:.15},{opacity:1,transform:'translate(-108px,-53px)',offset:.85},{opacity:0,transform:'translate(-108px,-53px)'}],400,1050);guideAnimations.at(-1)?.finished.then(()=>token.remove()).catch(()=>token.remove());}
+   }
+   else {seq([...lines,...circles,...rects,...paths],arrive)}
+ }
+ const groups=[...art.querySelectorAll('.gv-group')];
+ if(groups.length){if(level===1)seq(groups.flatMap(g=>[...g.querySelectorAll('.gv-chip')]),arrive);else seq(groups,arrive)}
+ if(level===4)seq([...art.querySelectorAll('.gv-verify .gv-chip')],arrive);
+ box.querySelectorAll('.retry-outline,.retry-group').forEach((el,i)=>pulse(el,i));
+ if(status)status.textContent='動畫已播放，圖示會保留，方便慢慢觀察。';
+}
+function bindGuideMotion(q,level){
+ const replay=$('replayMotion'),stop=$('stopMotion');
+ if(replay)replay.onclick=()=>playGuideMotion(q,level);
+ if(stop)stop.onclick=()=>{stopGuideMotion();if($('motionStatus'))$('motionStatus').textContent='已停止動畫，可以仔細看靜態圖。'};
+ playGuideMotion(q,level);
+}
+
+</script><script>
+const ORIGINAL_CHECKS={1:[3,4,5,6],17:[3],18:['綠色正三角形'],21:[4,7,10,13,16,19,22],22:[13,16],24:[8,12,16],37:[90],38:['變小'],39:[28],42:[28],44:[80],53:[80],58:['雙人座靠窗']};
+const CHECK_PROMPTS={2:'填入剪開後的花朵數，並口頭說明花朵與間隔關係。',3:'填入加花後的花朵數。',4:'填入移除兩端後的花朵數。',1:'依 3、4、5、6 朵花的順序填入間隔數。',18:'填入圖案名稱或組內順序。',21:'依 1～7 個正方形填入七個棉花棒數。',22:'填入 4 個及 5 個正方形所需根數。',24:'依每邊 3、4、5 個填入花片數。',37:'填入兩銳角相加的度數。',38:'填入變大或變小。',39:'填入相差的歲數，並口頭說明規律。',42:'填入式子的右側數量。',44:'填入多出的線段所代表的金額。',53:'填入正確應補給思妤的金額，並口頭說明理由。',58:'依序填入座位類型與靠窗／靠走道。'};
+let assessment={wrong:0,level:0,solved:false,last:'',used:0,micro:{}},guideActive=false,guideModelShown=false;
+const prompts={
+circle:['圈起起點，沿一圈走回來。你要數的是物件、間隔，還是每段長度？','先確認封閉圖形裡，物件與間隔一一對應。再由題目已知數量判斷要算什麼。'],
+line:['觀察左右兩個端點，題目要求兩端都放、只放一端，還是兩端都不放？','先把物件和間隔分開數，再依端點條件決定要加一、減一或保持相同。'],
+range:['找到題目所說的兩個編號。在兩個相鄰物件之間畫一段。','從起始編號到結束編號，每跨一個號碼就是一段間隔；再乘每段長。'],
+pattern:['找出第一個圖案再次出現的位置，把一組完整圖案圈起來。','先確定一組有幾個，再用指定序號除以一組數量。餘數為零時對應最後一個。'],
+train:['看每一橫排有幾個座位，再觀察同一直排的座位號碼。','先利用除法找完整排數；有餘數才加一排。對照第一排與餘數相同的位置。'],
+bus:['看每排座位的排列，個人座與雙人座分別在哪裡？','利用每排座位數分組，餘數對照第一排；餘 0 是該組最後一號。'],
+sticks:['第一個正方形有幾邊？觀察兩個相連正方形是否共用一邊。','先數第一個正方形，再思考每增加一個需要新增幾根。'],
+hollow:['仔細觀察四角：每一個角同時屬於哪兩邊？','想像把四邊分別數完，再扣除每個角多算的一次。'],
+triangle:['沿三角形外框走一圈，觀察三個角是否共用。','將每邊少算一個角就不會重複；利用總數與三邊的關係反推。'],
+choices:['題目只選一個，還是要從每一類各選一個？','把不同類別的選項分開列出；只有擇一時，應相加而非相乘。'],
+digits:['先看個位數的奇偶條件，再想十位數有什麼限制。','按每個符合條件的個位數分組，逐一配上非零且不重複的十位數。'],
+combo:['任選第一類其中一項，它可以配第二類的哪些項目？','畫表格，每個第一類選項都能與第二類每個選項搭配，計算所有格子。'],
+meal:['套餐需要選幾類？每類都要選嗎？','先將第一、二類搭配，再讓每一組配第三類任一選項。'],
+food:['羹、麵、青菜是同一個選項還是三類不同選擇？','先算羹與麵的組合，再算每一碗可配的青菜。'],
+routes:['先找出橋或必經點，把整段路分成幾小段。','分別數各段可選路線，每段各選一條，再相乘。'],
+angles:['找出直角及兩個銳角，想想三角形內角和。','直角固定為 90°，兩個銳角必須合成剩下的角度；一個變大，另一個怎麼改？'],
+age:['把兩人的年齡排在同一欄，觀察每過一年兩人各增加多少。','先算同一年的年齡差，再利用固定的差或經過年數反推。'],
+prices:['分辨單點原價與升級增加的價錢。','每一格都用原價加同一個升級金額，再檢查差是否固定。'],
+bars:['找出題目的兩量、合計和相差，用相同長度畫出共同部分。','若去掉較大量多出的差，剩下的是幾份相同的量？若補上差，又會是幾份較大量？'],
+rect:['繞長方形一圈有幾條長、幾條寬？題目總長是周長還是一長加一寬？','先把周長平分成兩份，再把一長一寬當成和差問題。'],
+transfer:['想像一方移出一單位，另一方收到一單位，兩方各發生什麼變化？','移轉一單位使差減少兩單位；先求原差，再想需要移轉幾次。'],
+inverse:['畫出移轉前和移轉後兩人的量，找出哪一方增加、哪一方減少。','相等之前的差是移轉量的兩倍；用已知量加或減這個差。']
+};
+function correctFor(q,input){let a=normalise(input),b=normalise(q.check.join(','));if(a===b)return true;if(!custom&&idx<startOriginal){if(idx===18&&['1','綠色三角形','綠色正三角形','正三角形','綠色','▲'].includes(a))return true;if(idx===38&&['變小','減少','變小了','縮小','小','變小相同角度'].includes(a))return true;if(idx===58&&['雙人座,靠窗','雙人座靠窗','雙人靠窗','雙人,靠窗'].includes(a))return true;if(idx===53&&['不對,80','錯,80','不對80','80'].includes(a))return true;}if(q.check.length>1&&typeof q.check[1]==='string'){return a.replace(/,/g,'')===b.replace(/,/g,'')}return false}
+function resetAssessment(){assessment={wrong:0,level:0,solved:false,last:'',used:0,micro:{}};guideModelShown=false;closeGuide(false);if($('guideLink'))$('guideLink').hidden=false}
+function closeGuide(update=true){if(!guideActive)return;stopGuideMotion();guideActive=false;$('lessonMain').hidden=false;$('guidanceMain').hidden=true;if(update){$('checkResult').textContent=assessment.solved?finalPraise:'可繼續作答，或再次開啟引導。';$('checkResult').className=assessment.solved?'micro-feedback micro-success':'';$('guideLink').hidden=false;$('answerEntry').value=assessment.last}}
+function openGuide(){if(!guideActive)assessment.last=$('answerEntry').value;guideActive=true;assessment.level=Math.max(1,assessment.level);assessment.used=Math.max(assessment.used,assessment.level);$('lessonMain').hidden=true;$('notesMain').hidden=true;$('guidanceMain').hidden=false;renderGuide();$('guidanceMain').scrollIntoView?.({block:'start'})}
+const scaffold={
+circle:'先列出：周長 ÷ 每段長（或間隔數）＝＿＿；若題目只問間隔數，數一圈的物件即可。',
+line:'先填：間隔數＝＿＿；再依端點條件填物件數＝＿＿（＋1／－1／不調整），或總長÷間隔數＝＿＿。',
+range:'填空：結束編號－起始編號＝＿＿；＿＿×每段長＝＿＿。',
+pattern:'填空：指定序號÷每組個數＝＿＿…＿＿，再對照圖案次序。',
+train:'填空：座號÷每排數＝＿＿…＿＿；排數＝＿＿；對照第一排位置。',
+bus:'填空：座號÷每排數＝＿＿…＿＿；對照餘數找座位種類與位置。',
+sticks:'填空：4＋3×（正方形個數－1）＝＿＿；也可先放一根再分組。',
+hollow:'填空：每邊個數×4－4＝＿＿，或（每邊個數－1）×4＝＿＿。',
+triangle:'填空：總花片數÷3＝＿＿；＿＿＋1＝＿＿。',
+choices:'將各類數量寫在空格：＿＿＋＿＿＋＿＿＝＿＿。',
+digits:'列出各個可用的個位數，每組寫下所有合法十位數，再將組數相加。',
+combo:'先填每組選項數，再列式：第一類數量×第二類數量＝＿＿。',
+meal:'主餐數×副餐數＝＿＿；再×飲料數＝＿＿。',
+food:'羹類數×麵條數＝＿＿；再×青菜數＝＿＿。',
+routes:'逐段填入走法數：＿＿×＿＿（若有第三段再乘＿＿）＝＿＿。',
+angles:'180°－90°＝＿＿；再減去已知銳角＝＿＿。若只問關係，觀察兩角的和。',
+age:'較大年齡－較小年齡＝＿＿；依題意將這個固定差加回或減去。',
+prices:'每格填入：單點＋固定加價＝＿＿；逐格比較差。',
+bars:'去掉差：和－差＝＿＿；＿＿÷2＝小數；小數＋差＝大數。畫圖題只需標示差。',
+rect:'周長÷2＝＿＿；（半周長－差）÷2＝寬；寬＋差＝長。',
+transfer:'較大量－較小量＝＿＿；＿＿÷2＝移轉量。',
+inverse:'移轉量×2＝＿＿；已知量加上或減去原差＝＿＿。'
+};
+function guideClue(q,level){let pair=prompts[q.visual.split(',')[0]]||['讀出已知與未知量，試著用圖表示。','找出題目的數量關係。'];return level===1?pair[0]:level===2?pair[1]:(scaffold[q.visual.split(',')[0]]||q.hint)+'\n再看題目中的數字，填入適當算式。'}
+
+</script><script>
+// Local low-poly 3D engine: mesh vertices, camera orbit, depth sorting, directional lighting.
+// All models are original and rendered on canvas, without network or GPU requirements.
+const World3D=(()=>{
+const TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+let stopped=false,sceneList=[],raf=0,last=0,observer=null,cameraYaw=-.52;
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+try{stopped=localStorage.getItem('math-rpg-3d-motion')==='off'}catch{}
+const colorCache=new Map();
+function rgb(c){if(!colorCache.has(c)){let s=c.replace('#','');if(s.length===3)s=[...s].map(x=>x+x).join('');colorCache.set(c,[parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)])}return colorCache.get(c)}
+function shade(c,f){let a=rgb(c);return 'rgb('+a.map(x=>Math.round(clamp(x*f,0,255))).join(',')+')'}
+function face(vs,c){return {v:vs,c}}
+function box(x,y,z,w,h,d,c){let a=[x-w/2,y,z-d/2],b=[x+w/2,y,z-d/2],cc=[x+w/2,y,z+d/2],dd=[x-w/2,y,z+d/2],A=[a[0],y+h,a[2]],B=[b[0],y+h,b[2]],C=[cc[0],y+h,cc[2]],D=[dd[0],y+h,dd[2]];
+return [face([a,b,B,A],c),face([b,cc,C,B],c),face([cc,dd,D,C],c),face([dd,a,A,D],c),face([A,B,C,D],c),face([dd,cc,b,a],c)]}
+function cone(x,y,z,r,h,c,n=8,r2=0){let out=[],bot=[],top=[];for(let i=0;i<n;i++){let a=TAU*i/n;bot.push([x+r*Math.cos(a),y,z+r*Math.sin(a)]);top.push([x+r2*Math.cos(a),y+h,z+r2*Math.sin(a)])}for(let i=0;i<n;i++){let j=(i+1)%n;out.push(face(r2?[bot[i],bot[j],top[j],top[i]]:[bot[i],bot[j],top[i]],c))}if(r2)out.push(face(top,c));out.push(face(bot.slice().reverse(),c));return out}
+function sphere(x,y,z,rx,ry,rz,c,n=10,m=6){let vs=[];for(let j=0;j<=m;j++){let lat=-Math.PI/2+j*Math.PI/m;let row=[];for(let i=0;i<n;i++){let a=TAU*i/n;row.push([x+rx*Math.cos(lat)*Math.cos(a),y+ry*Math.sin(lat),z+rz*Math.cos(lat)*Math.sin(a)])}vs.push(row)}let out=[];for(let j=0;j<m;j++)for(let i=0;i<n;i++){let k=(i+1)%n;out.push(face([vs[j][i],vs[j][k],vs[j+1][k],vs[j+1][i]],c))}return out}
+function star(x,y,z,r,c){let front=[],back=[];for(let i=0;i<10;i++){let a=Math.PI/2+TAU*i/10,s=i%2?r*.45:r;front.push([x+Math.cos(a)*s,y+Math.sin(a)*s,z+.12]);back.push([x+Math.cos(a)*s,y+Math.sin(a)*s,z-.12])}let out=[face(front,c),face(back.slice().reverse(),c)];for(let i=0;i<10;i++)out.push(face([front[i],front[(i+1)%10],back[(i+1)%10],back[i]],c));return out}
+function translate(mesh,x,y,z,s=1){return mesh.map(f=>face(f.v.map(p=>[p[0]*s+x,p[1]*s+y,p[2]*s+z]),f.c))}
+function tree(x,z,h=2){return [...cone(x,0,z,.14,h*.42,'#8c583d',6,.12),...cone(x,h*.25,z,h*.42,h*.65,'#2c916d',8),...cone(x,h*.51,z,h*.30,h*.54,'#68c598',8)]}
+function rock(x,z,r){return cone(x,0,z,r,r*.7,'#8296aa',5,r*.5)}
+function island(type,withBase=true){
+const palettes={start:['#88c380','#5c866d'],forest:['#78cba0','#3d8269'],castle:['#b5acd8','#756ba4'],market:['#efc88f','#ab8666'],mountain:['#92b4c8','#567b98'],boss:['#b989a6','#785674'],camp:['#b6c883','#6d9261']};
+const p=palettes[type]||palettes.start;let out=[];
+if(withBase){out.push(...cone(0,-.65,0,2.75,.59,p[1],10,3.05),...cone(0,-.07,0,3.05,.12,p[0],10,3.05));}
+const add=(...a)=>out.push(...a.flat());
+if(type==='start'){add(cone(0,0,0,1.35,.35,'#d3be8f',10,1.2),cone(0,.35,0,1.05,.28,'#eee0b0',10,1),star(0,1.65,0,.95,'#ffce63'));for(let i=0;i<5;i++)add(rock(Math.cos(i*TAU/5)*2.35,Math.sin(i*TAU/5)*2.35,.22))}
+if(type==='forest'){for(const [x,z,h] of [[-1.65,-.75,2.1],[-.3,-1.65,2.65],[1.4,-.9,2.15],[1.7,.9,1.8],[-1.6,1,1.65]])add(tree(x,z,h));add(box(0,.02,.9,.8,.08,2.6,'#ddc39a'));add(rock(.9,1.7,.35))}
+if(type==='castle'||type==='boss'){let boss=type==='boss',wall=boss?'#aa7694':'#b4b6d4',roof=boss?'#b95a77':'#6d69b3';add(box(0,0,-.3,2.6,1.65,1.75,wall),box(0,0,.64,.65,1.05,.12,'#4a5071'));for(let x of [-1.45,1.45]){add(cone(x,0,.05,.54,2.1,wall,8,.54),cone(x,2.1,.05,.73,.85,roof,8));add(box(x-.12,1.15,.56,.23,.45,.07,'#484e72'))}add(cone(0,1.65,-.3,1.38,1.0,roof,4),box(0,2.6,-.3,.06,.62,.06,'#d7b779'),box(.28,2.96,-.3,.55,.30,.055,'#f2c665'))}
+if(type==='market'){for(let x of [-1.2,1.2]){add(box(x,0,-.1,1.45,.7,1.1,'#b18160'),box(x,.7,-.1,1.55,.10,1.2,'#f2dda2'));for(let dx of [-.65,.65])for(let dz of [-.47,.47])add(box(x+dx,.75,-.1+dz,.1,.9,.1,'#8b645b'));add(cone(x,1.65,-.1,1.04,.63,x<0?'#e47889':'#e5b050',4));add(box(x,.82,.55,.52,.17,.25,'#7ebc9c'))}add(box(0,.01,1.15,.7,.06,2,'#f1deb1'))}
+if(type==='mountain'){add(cone(-1.05,0,-.55,1.4,2.4,'#7595b6',5),cone(.72,0,-.65,1.55,3.1,'#6687a9',5),cone(.72,2.12,-.65,.49,.98,'#f1f8ff',5),cone(-1.05,1.7,-.55,.42,.7,'#e8f5ff',5),box(.25,.04,1.25,2.9,.06,.8,'#81d0e0'));add(tree(-1.8,1.3,.8),rock(1.8,1.4,.46))}
+if(type==='camp'){for(let x of [-1.15,1.0]){add(cone(x,0,-.65,1,1.65,x<0?'#dbaf78':'#d58a7d',4));add(box(x,0,.12,.48,.63,.08,'#7b665d'))}for(let i=0;i<7;i++){let a=i*TAU/7;add(rock(Math.cos(a)*.55,1.3+Math.sin(a)*.55,.14))}add(cone(0,.04,1.3,.38,.7,'#f5aa51',6),cone(0,.18,1.3,.21,.7,'#ffdf85',6))}
+return out}
+function hero(role){
+let skin='#f4cba7',hair='#624b4d',coat={knight:'#6b9bd5',mage:'#9c80d5',ranger:'#55ad86',alchemist:'#c58458'}[role]||'#6b9bd5',f=[];
+const add=(...a)=>f.push(...a.flat());
+add(cone(0,-.13,0,1.05,.13,'#6c8ba3',10,1.05),box(-.26,0,0,.34,.42,.47,'#485876'),box(.26,0,0,.34,.42,.47,'#485876'),
+box(-.26,0,.09,.42,.19,.62,'#3a455d'),box(.26,0,.09,.42,.19,.62,'#3a455d'));
+if(role==='mage')add(cone(0,.22,0,.69,.91,coat,8,.38));else add(box(0,.35,0,.96,.78,.56,coat));
+add(box(0,.52,.02,1.0,.12,.62,'#5c4b58'),box(0,.52,.34,.19,.14,.06,'#f5c865'),sphere(0,1.46,0,.56,.57,.52,skin,10,6),box(-.23,1.45,.452,.09,.11,.05,'#30384c'),box(.23,1.45,.452,.09,.11,.05,'#30384c'),box(0,1.28,.50,.15,.05,.035,'#b77170'),box(-.66,.53,0,.30,.58,.33,coat),box(.66,.53,0,.30,.58,.33,coat),sphere(-.66,.50,0,.16,.16,.17,skin,8,4),sphere(.66,.50,0,.16,.16,.17,skin,8,4));
+if(role==='knight'){add(sphere(0,1.67,-.02,.62,.46,.57,'#c3d5e6',10,5),box(0,1.54,.46,1.05,.19,.13,'#7e9dbf'),box(0,1.51,.54,.09,.24,.06,'#d5e5ee'),box(-.78,.28,.43,.62,.72,.19,'#d8ab52'),box(-.78,.38,.55,.11,.48,.03,'#fff0ac'),box(-.78,.58,.56,.41,.11,.03,'#fff0ac'),box(.84,.36,.04,.10,1.2,.12,'#dae6ef'),box(.84,.46,.04,.38,.10,.17,'#e9bd60'))}
+else if(role==='mage'){add(cone(0,1.74,0,.82,.12,'#5f529d',12,.82),cone(0,1.85,0,.57,1.06,'#9b83d9',10),box(.82,.26,.05,.095,1.82,.10,'#b98b4f'),star(.82,2.27,.05,.29,'#ffe38b'))}
+else if(role==='ranger'){add(cone(0,1.56,-.02,.65,.78,'#3d987a',8,.16),box(0,1.58,.46,1.04,.12,.14,'#43866f'),box(.8,.32,.04,.10,1.27,.09,'#ab7b46'),box(.82,.95,.15,.08,.8,.05,'#dac7a5'))}
+else{add(sphere(0,1.69,-.05,.58,.36,.55,hair,10,5),box(0,1.65,.46,1.05,.17,.12,'#9c7858'),sphere(-.24,1.68,.56,.16,.12,.08,'#9dd7df',8,4),sphere(.24,1.68,.56,.16,.12,.08,'#9dd7df',8,4),cone(.79,.35,.1,.23,.42,'#99e5be',8,.12),cone(.79,.77,.1,.12,.20,'#ecb879',8,.12))}
+return f}
+const mapCoords=[[-4.2,-2.7],[-.1,-4.1],[4.1,-2.7],[-4.8,1.6],[.05,.7],[4.65,1.6],[0,4.6]];
+const mapKinds=['start','forest','castle','market','mountain','boss','camp'];
+function mapMesh(){let out=[];for(let i=0;i<mapKinds.length;i++){let [x,z]=mapCoords[i];out.push(...translate(island(mapKinds[i]),x,0,z,.64))}for(let i=0;i<mapCoords.length-1;i++){let [x,z]=mapCoords[i],[X,Z]=mapCoords[i+1];let dx=X-x,dz=Z-z,len=Math.hypot(dx,dz),n=Math.ceil(len/.3);for(let j=1;j<n;j++){let t=j/n;out.push(...box(x+dx*t,-.13,z+dz*t,.27,.15,.27,'#cfb385'))}}return out}
+function styleLight(f){const [a,b,c]=f.v;let u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]),nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],len=Math.hypot(nx,ny,nz)||1; // Use absolute top weighting, plus different side shading.
+let illum=(Math.abs(ny)/len)*.31+(Math.abs(nx)/len)*.06+(Math.abs(nz)/len)*.16;return shade(f.c,.72+illum)}
+function createScene(canvas){let type=canvas.dataset.scene,mesh=type==='hero'?hero(canvas.dataset.role):type==='map'?mapMesh():island(canvas.dataset.terrain);mesh.forEach(f=>f.fill=styleLight(f));let ctx=canvas.getContext('2d');return {canvas,ctx,type,mesh,visible:true,base:type==='hero'?-.12:type==='map'?cameraYaw:-.60}}
+function draw(s,time=0){if(!s.ctx)return;let cv=s.canvas,r=cv.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);if(w<2||h<2)return;let px=Math.min(1.5,devicePixelRatio||1);let W=Math.round(w*px),H=Math.round(h*px);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}let c=s.ctx;c.setTransform(px,0,0,px,0,0);c.clearRect(0,0,w,h);
+let map=s.type==='map',isHero=s.type==='hero',motion=!stopped&&!motionQuery.matches,t=motion?time:0,orbit=map?cameraYaw:s.base;orbit+=(motion?Math.sin(t*.0005+(isHero?0:1))*.12:0);let sy=Math.sin(orbit),cy=Math.cos(orbit),angle=map?.62:isHero?.20:.55,sa=Math.sin(angle),ca=Math.cos(angle),scale=map?Math.min(w/15,h/10):isHero?Math.min(w/2.8,h/3.2):Math.min(w/6.9,h/5.1),cx=w/2,centerY=map?h*.54:isHero?h*.87:h*.72;
+let p=(v)=>{let x=v[0],y=v[1],z=v[2],X=x*cy-z*sy,Z=x*sy+z*cy;let Y=-y*ca+Z*sa,D=y*sa+Z*ca;let perspective=map?1:1+clamp(D,-5,5)*.035;return [cx+X*scale*perspective,centerY+Y*scale*perspective+(isHero&&motion?Math.sin(t*.002)*h*.017:0),D]};
+if(!map){c.fillStyle='rgba(20,30,55,.19)';c.beginPath();c.ellipse(cx,centerY+scale*.11,isHero?scale*.88:scale*2.52,scale*(isHero?.15:.48),0,0,TAU);c.fill()}else{let g=c.createRadialGradient(w*.5,h*.52,4,w*.5,h*.52,Math.max(w,h)*.57);g.addColorStop(0,'#365e82');g.addColorStop(1,'#152c49');c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle='rgba(214,238,255,.16)';for(let i=0;i<15;i++){let x=(i*113+31)%w,y=(i*47+16)%h;c.beginPath();c.arc(x,y,1.6,0,TAU);c.fill()}}
+let fs=s.mesh.map(f=>{let pts=f.v.map(p);return {pts,z:pts.reduce((a,b)=>a+b[2],0)/pts.length,fill:f.fill}}).sort((a,b)=>a.z-b.z);for(let f of fs){let pts=f.pts;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath();c.fillStyle=f.fill;c.fill();c.strokeStyle=f.fill;c.lineWidth=.40;c.stroke()}
+if(map){const controls=cv.parentElement.querySelectorAll('[data-island]');s.hits=[];mapCoords.forEach(([x,z],i)=>{let pt=p([x,0,z]),top=p([x,1.0,z]),b=controls[i];s.hits.push({i,x:pt[0],y:pt[1],top:top[1],depth:pt[2],scale});if(b){const bw=b.offsetWidth||70;let left=clamp(pt[0],bw/2+2,w-bw/2-2),yy=clamp(pt[1]+scale*.65,8,h-28);b.style.left=left+'px';b.style.top=yy+'px';b.style.zIndex=String(20+Math.round(pt[2]*2))}})}
+
+}
+function renderAll(){sceneList.forEach(s=>draw(s,performance.now()))}
+function loop(now){if(stopped||motionQuery.matches||document.hidden){raf=0;return}if(now-last>65){last=now;for(let s of sceneList)if(s.visible)draw(s,now)}raf=requestAnimationFrame(loop)}
+function start(){if(!raf&&!stopped&&!motionQuery.matches&&!document.hidden)raf=requestAnimationFrame(loop)}
+function destroy(){if(raf)cancelAnimationFrame(raf);raf=0;observer?.disconnect();sceneList=[]}
+function bindMapDrag(s){
+ const canvas=s.canvas;let drag=null;
+ canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0&&e.button!==2)return;if(drag)return;drag={id:e.pointerId,x:e.clientX,sx:e.clientX,sy:e.clientY,moved:false,button:e.button};canvas.setPointerCapture?.(e.pointerId);canvas.classList.add('dragging');if(e.pointerType==='mouse')e.preventDefault();});
+ canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;let delta=e.clientX-drag.x;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7)drag.moved=true;if(drag.moved){drag.x=e.clientX;if(delta)rotate(delta*.009)}});
+ const end=e=>{if(!drag||e.pointerId!==drag.id)return;let tap=e.type==='pointerup'&&!drag.moved&&drag.button!==2&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<=7;drag=null;canvas.classList.remove('dragging');if(canvas.hasPointerCapture?.(e.pointerId))canvas.releasePointerCapture(e.pointerId);if(tap){let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=(s.hits||[]).map(h=>({...h,d:Math.hypot((x-h.x)/(h.scale*1.55),(y-(h.y+h.top)/2)/(h.scale*1.18))})).filter(h=>h.d<=1).sort((a,b)=>a.d-b.d||b.depth-a.depth)[0];if(hit)canvas.parentElement.querySelector('[data-island="'+hit.i+'"]')?.click()}};
+ canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function hydrate(){destroy();sceneList=[...document.querySelectorAll('canvas[data-scene]')].map(createScene);for(let s of sceneList){if(s.ctx){draw(s);s.canvas.closest('.scene3d')?.classList.add('rendered');if(s.type==='map')bindMapDrag(s)}else s.canvas.hidden=true}
+if('IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{entries.forEach(e=>{let s=sceneList.find(x=>x.canvas===e.target);if(s)s.visible=e.isIntersecting})});sceneList.forEach(s=>observer.observe(s.canvas))}start()}
+function toggle(){stopped=!stopped;try{localStorage.setItem('math-rpg-3d-motion',stopped?'off':'on')}catch{}if(stopped&&raf){cancelAnimationFrame(raf);raf=0}renderAll();start();updateButton()}
+function updateButton(){const b=document.getElementById('motion3dToggle');if(b){b.textContent=stopped||motionQuery.matches?'3D 動畫：關閉':'3D 動畫：開啟';b.setAttribute('aria-pressed',String(!stopped&&!motionQuery.matches));b.disabled=motionQuery.matches}}
+function rotate(delta){cameraYaw+=delta;let s=sceneList.find(s=>s.type==='map');if(s)draw(s,performance.now())}
+window.addEventListener('resize',renderAll,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else start()});motionQuery.addEventListener?.('change',()=>{if(raf)cancelAnimationFrame(raf);raf=0;renderAll();start();updateButton()});
+return {hydrate,toggle,updateButton,rotate,destroy}
+})();
+
+</script><script>
+// Original short synthesized sound effects. No network or recorded media.
+const GameSound=(()=>{
+ let enabled=false,ctx=null,master=null,last=0,supported=!!(window.AudioContext||window.webkitAudioContext);
+ try{enabled=localStorage.getItem('math-rpg-sound')==='on'}catch{}
+ function update(){let b=document.getElementById('soundToggle');if(!b)return;b.textContent=supported?(enabled?'🔊 音效：開啟':'🔇 音效：關閉'):'音效不支援';b.setAttribute('aria-pressed',String(enabled&&supported));b.disabled=!supported}
+ function unlock(){
+  if(!supported||!enabled)return false;
+  try{if(!ctx){let Type=window.AudioContext||window.webkitAudioContext;ctx=new Type();master=ctx.createGain();master.gain.value=.16;master.connect(ctx.destination)}
+   if(ctx.state==='suspended')ctx.resume().catch(()=>{});return true;
+  }catch{supported=false;update();return false}
+ }
+ function play(kind='click'){
+  if(!unlock())return;
+  if(kind==='click'&&Date.now()-last<100)return;last=Date.now();
+  const notes={click:[[520,0,.06,'sine']],hint:[[440,0,.10,'sine'],[660,.08,.12,'triangle']],correct:[[523,0,.12,'triangle'],[659,.10,.13,'triangle'],[784,.21,.17,'triangle']],win:[[523,0,.13,'triangle'],[659,.10,.13,'triangle'],[784,.20,.13,'triangle'],[1046,.32,.27,'sine']],retry:[[392,0,.11,'sine'],[330,.12,.18,'sine']],travel:[[350,0,.10,'triangle'],[520,.08,.11,'sine']]}[kind]||[[520,0,.06,'sine']];
+  let base=ctx.currentTime+.015;
+  for(let [hz,delay,len,wave] of notes){let o=ctx.createOscillator(),g=ctx.createGain(),t=base+delay;o.type=wave;o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.02);o.onended=()=>{o.disconnect();g.disconnect()}}
+ }
+ function toggle(){enabled=!enabled;try{localStorage.setItem('math-rpg-sound',enabled?'on':'off')}catch{};if(enabled){if(unlock()){master.gain.setValueAtTime(.16,ctx.currentTime);play('hint')}}else if(master){master.gain.setValueAtTime(0,ctx.currentTime)}update()}
+ // Browser audio must be unlocked by a user gesture; when settings are restored, the first interaction resumes it.
+ document.addEventListener('pointerdown',()=>{if(enabled)unlock()},{passive:true});
+ document.addEventListener('keydown',()=>{if(enabled)unlock()},{passive:true});
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||['soundToggle','musicToggle'].includes(b.id)||b.closest('form'))return;play(b.id==='openHint'||b.id==='replayMotion'||b.dataset.stage?'hint':b.dataset.world||b.dataset.quest||b.id==='resume'||b.id==='nextQuest'?'travel':'click')});
+ return {play,toggle,update}
+})();
+
+</script><script>
+// Original fantasy adventure theme, synthesized locally; no external audio.
+const AdventureMusic=(()=>{
+ let enabled=false,ctx=null,master=null,timer=null,next=0,bar=0,starting=false,epoch=0,mode="explore";
+ const voices=new Set();
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ try{enabled=localStorage.getItem('math-rpg-music')==='on'}catch{}
+
+ // Dorian-inspired melody, gentle harp arpeggios and warm sustained strings.
+ const bars=[
+  [[50,57,62,65],[74,76,77,81,79,77]],
+  [[48,55,60,64],[76,74,72,74,76,79]],
+  [[53,60,65,69],[81,84,81,79,77,76]],
+  [[55,62,67,70],[74,77,79,82,81,79]],
+  [[50,57,62,65],[81,79,77,76,74,77]],
+  [[45,52,57,60],[76,79,81,84,81,76]],
+  [[55,62,67,71],[79,81,83,86,83,79]],
+  [[57,64,69,73],[81,79,76,73,76,69]]
+ ];
+ const battleBars=[[[38,45,50,53],[62,65,69,70,69,65,67,64]],[[34,41,46,50],[62,65,70,72,70,65,67,69]],[[41,48,53,57],[65,69,72,74,72,69,67,65]],[[45,52,57,61],[64,69,73,76,74,73,69,64]],[[38,45,50,53],[74,72,69,65,67,69,70,69]],[[36,43,48,51],[67,70,72,75,72,70,67,63]],[[43,50,55,58],[67,70,74,77,74,70,69,67]],[[45,52,57,61],[69,73,76,79,76,73,69,73]]];
+ function update(){const b=document.getElementById('musicToggle');if(!b)return;b.textContent=Audio?(enabled?'🎵 音樂：開啟':'🎵 音樂：關閉'):'音樂不支援';b.setAttribute('aria-pressed',String(!!Audio&&enabled));b.disabled=!Audio}
+ function note(midi,t,len,amp,wave,attack=.025){const o=ctx.createOscillator(),g=ctx.createGain();o.type=wave;o.frequency.value=440*2**((midi-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(master);voices.add(o);o.start(t);o.stop(t+len+.02);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect()}}
+ function schedule(){if(!enabled||!ctx||ctx.state!=='running'||document.hidden)return;const now=ctx.currentTime;if(next<now)next=now+.06;while(next<now+.5){const fighting=mode==="battle",beat=fighting?.205:.31,beats=fighting?8:6,barLength=beat*beats,track=fighting?battleBars:bars;const [chord,melody]=track[bar];chord.slice(0,3).forEach(n=>note(n,next,barLength*.98,.035,'sine',.22));for(let i=0;i<beats;i++){note(chord[[0,1,2,3,2,1,2,3][i]]+12,next+i*beat,beat*.95,.045,'triangle');note(melody[i],next+i*beat,beat*.89,.065,fighting?'triangle':'sine',.035);if(fighting&&i%2===0)note(chord[0]-12,next+i*beat,.14,i===0?.13:.08,'sine',.008)}next+=barLength;bar=(bar+1)%track.length}}
+ function stop(){epoch++;starting=false;if(timer!==null){clearInterval(timer);timer=null}for(const o of voices){try{o.stop()}catch{}}voices.clear();if(master&&ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.025)}}
+ async function start(){if(!enabled||!Audio||document.hidden||timer!==null||starting)return;starting=true;const token=++epoch;try{if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)}if(ctx.state!=='running')await ctx.resume();if(token!==epoch||!enabled||document.hidden||ctx.state!=='running')return;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.5,ctx.currentTime,.1);next=ctx.currentTime+.10;bar=0;schedule();timer=setInterval(schedule,150)}catch{}finally{if(token===epoch)starting=false}}
+ function toggle(){enabled=!enabled;try{localStorage.setItem('math-rpg-music',enabled?'on':'off')}catch{};update();if(enabled)start();else stop()}
+ document.addEventListener('pointerdown',()=>{if(enabled)start()},{passive:true});
+ document.addEventListener('keydown',()=>{if(enabled)start()},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(enabled)start()});
+ window.addEventListener('pagehide',stop);
+ window.addEventListener('pageshow',()=>{if(enabled)start()});
+ function setMode(value){if(value===mode)return;mode=value;stop();if(enabled)start()}
+ return {toggle,update,setMode};
+})();
+
+</script><script>
+// A reusable concept summary with the current question's generated values.
+const SUMMARY_RULES={
+ circle:['封閉圖形的間隔','繞一圈回到起點，物件數＝間隔數。','不要把封閉圖形當成兩端都放的直線，少算一段。'],
+ line:['直線的端點條件','兩端都放：物件數＝間隔數＋1；只放一端：兩者相等；兩端不放：物件數＝間隔數－1。','先數間隔，再看兩端是否放置物件，不要直接拿物件數當間隔數。'],
+ range:['指定區間的間隔','間隔數＝結束編號－起始編號；總距離＝間隔數×每段長。','不要把起點和終點的物件都算成一段間隔。'],
+ pattern:['循環排列','找出一組完整圖案，再用序號÷每組個數；餘數代表組內順序，餘0代表最後一個。','不要將商當成組內順序。'],
+ train:['座位排列規律','座號÷每排個數，有餘數才多一排；餘數對照第一排，餘0對照該排最後一號。','座號的順序不一定就是由左到右的位置，要看座位圖。'],
+ bus:['座位排列規律','以每排座位數分組，餘數對照第一排的座位；餘0代表末號。','先看座位所在位置，不要只靠奇數或偶數猜。'],
+ sticks:['相連圖形共用邊','第一個正方形4根，之後每增加一個只多3根；也可用3×個數＋1。','不要每個正方形都算4根，共用邊不可重複計算。'],
+ hollow:['空心正方形的角','每邊個數×4－4，或（每邊個數－1）×4。','四角各屬於兩邊，不能重複計算。'],
+ triangle:['空心三角形的角','總數＝（每邊個數－1）×3；反推每邊個數＝總數÷3＋1。','三個角共用，不可以直接把總數除以3就當作每邊個數。'],
+ choices:['分類擇一','只從所有選項中選一項，各類的選項數相加。','擇一不是每類各選一項，不要使用乘法。'],
+ digits:['數字排列限制','先確認個位奇偶，再分組列出合法十位；十位不能為0，依題意避免重複。','不要忽略0不能放在十位或數字不得重複。'],
+ combo:['各類搭配','每一類各選一項且能自由搭配時，將各類選項數相乘。','不要把搭配種類直接相加。'],
+ meal:['套餐組合','每類各選一項：把每一類選項數相乘。','不要漏掉飲料或其他必選類別。'],
+ food:['餐點分類搭配','各類各選一種，以乘法計算所有組合。','不要把不同類別的選項直接相加。'],
+ routes:['分段路線','將行程依必經點分段，每段的走法數相乘。','不能漏掉必經點後的路線，也不要將各段選擇數直接相加。'],
+ angles:['直角三角形的銳角','三角形內角和180°，扣除直角90°，兩銳角和固定90°。','一個銳角增加，另一個須減少相同角度。'],
+ age:['固定年齡差','同時經過相同年數，兩人的年齡差不變；依所求加差或減差。','不可以用固定倍數代替固定年齡差。'],
+ prices:['固定加價','套餐價格＝單點價格＋固定加價。','加價不是每份原價乘上倍數。'],
+ bars:['和差關係','若已知和與差：小數＝（和－差）÷2；大數＝小數＋差。','先消除多出的一段再平分，不能直接把合計除以2。'],
+ rect:['長方形的半周長','周長÷2＝長＋寬，再利用和差關係求長與寬。','周長是兩長兩寬，不是一長一寬。'],
+ transfer:['移轉後兩量相等','移出者減少、收到者增加，移轉1單位會讓差縮小2單位；移轉量＝原差÷2。','不能將原本的全部差額直接移轉。'],
+ inverse:['由移轉量反推原差','原差＝移轉量×2，依題目方向將差加回或減去。','要注意哪一方給出、哪一方收到，避免把加減方向弄反。']
+};
+// Each bullet pairs a short action with the mathematical rule in red.
+const SUMMARY_POINTS={
+ circle:[['先看圖形：','封閉圖形，繞一圈回到起點'],['找數量關係：','物件數＝間隔數'],['求每段長：','總長÷間隔數']],
+ line:[['先確認：','兩端是否放物件'],['兩端都放：','物件數＝間隔數＋1'],['只放一端：','物件數＝間隔數'],['兩端都不放：','物件數＝間隔數－1'],['求每段長：','總長÷間隔數']],
+ range:[['先找起點與終點編號：','間隔數＝結束編號－起始編號'],['求總距離：','間隔數×每段長']],
+ pattern:[['先圈出：','一組完整的重複圖案'],['找指定位置：','序號÷每組個數'],['看餘數：','餘數＝組內順序；餘0＝最後一個']],
+ train:[['先分組：','座號÷每排座位數'],['找排數：','有餘數就將商＋1；整除不用加'],['找位置：','餘數對照第一排；餘0對照每組末號']],
+ bus:[['先分組：','座號÷每排座位數'],['看餘數：','餘數對照第一排；餘0對照每組末號'],['判斷位置：','對照座位圖，確認座位種類與位置']],
+ sticks:[['第一個正方形：','4根'],['每增加一個：','共用一邊，只增加3根'],['求總根數：','4＋3×（個數－1）＝3×個數＋1']],
+ hollow:[['先找四個角：','每角被重複計算一次'],['求總數：','每邊個數×4－4'],['另一種算法：','（每邊個數－1）×4']],
+ triangle:[['先看三個角：','每角被重複計算一次'],['求總數：','（每邊個數－1）×3'],['反推每邊：','總數÷3＋1']],
+ choices:[['判斷選法：','只選其中一項'],['計算所有選項：','各類選項數相加（加法）']],
+ digits:[['先選個位：','符合奇數或偶數條件'],['再選十位：','十位不能是0；依題意不得重複'],['合計：','各組合法排列數相加']],
+ combo:[['判斷選法：','每一類各選一項'],['求所有搭配：','各類選項數相乘（乘法）']],
+ meal:[['先分清楚：','主餐、副餐、飲料等各選一項'],['求套餐種類：','各類選項數相乘']],
+ food:[['先分清楚：','羹、麵、菜等各選一種'],['求所有搭配：','各類選項數相乘']],
+ routes:[['先找：','必經點，將路程分段'],['逐段數出走法：','每段各選一條路'],['求總走法：','各段走法數相乘']],
+ angles:[['三角形內角和：','180°'],['扣除直角：','180°－90°＝90°'],['兩銳角關係：','一個增加，另一個減少相同度數']],
+ age:[['兩人同時增加年齡：','年齡差永遠不變'],['求較大年齡：','較小年齡＋年齡差'],['求較小年齡：','較大年齡－年齡差']],
+ prices:[['先找出：','固定加價金額'],['求套餐價格：','單點價格＋固定加價'],['求加價金額：','套餐價格－單點價格']],
+ bars:[['先辨認：','兩量的和與差'],['求較小量：','（和－差）÷2'],['求較大量：','較小量＋差']],
+ rect:[['先求半周長：','周長÷2＝長＋寬'],['求寬：','（半周長－長寬差）÷2'],['求長：','寬＋長寬差']],
+ transfer:[['先求原差：','較大量－較小量'],['移轉1單位：','一方減1，另一方加1，差縮小2'],['求移轉量：','原差÷2']],
+ inverse:[['先求原差：','移轉量×2'],['判斷方向：','移出者原本較多，收到者原本較少'],['求未知量：','依題意加上或減去原差']]
+};
+function questSummary(q,solved){
+ const [type,...parts]=q.visual.split(',');
+ const [title,rule,trap]=SUMMARY_RULES[type]||['觀察與推理','整理已知條件、找出數量關係，再選擇合適的算式。','先釐清題目問什麼，避免只看到數字就計算。'];
+ const points=SUMMARY_POINTS[type]||[['先讀題：','找出已知條件與未知量'],['接著：',rule]];
+ const mode=type==='line'?parts[1]:null;
+ const tags={both:'兩端都放：',one:'只放一端：',none:'兩端都不放：'};
+ const list=points.map(([label,focus])=>'<li'+(tags[mode]===label?' class="summary-matched"':'')+'>'+ (tags[mode]===label?'<span class="summary-this">本題適用</span> ':'') +esc(label)+' <strong class="summary-red">'+esc(focus)+'</strong></li>').join('');
+ return '<section class="summary-card" aria-label="第五步解題觀念統整"><div class="summary-kicker">✦ 智慧筆記 · STEP 5</div><h3>這一關，學會了什麼？</h3><div class="summary-item"><b>① 核心概念｜'+esc(title)+'</b><ul class="summary-points">'+list+'</ul></div><div class="summary-item"><b>② 本題解題重點</b><p>'+esc(q.hint||currentModel().concept)+'</p><div class="summary-diagram">'+guideDiagram(q,1)+'</div></div><div class="summary-item summary-trap"><b>③ 小心常見陷阱</b><p class="summary-red">'+esc(trap)+'</p></div><details class="summary-item" '+(solved?'open':'')+'><summary>④ '+(solved?'完整解法與答案':'想看完整解法與答案')+'</summary><p>'+esc(q.steps)+'</p><strong class="summary-red">'+esc(q.answer)+'</strong>'+(q.alternate?'<p>'+esc(q.alternate)+'</p>':'')+'</details><p class="summary-reminder">下次遇到類似的題目，先辨認這個概念，再選算式！</p></section>';
+}
+
+</script><script>
+// Training groups: six ordered levels; preserve original quest indexes and append missing exercises.
+const TRAINING_GROUPS=[
+ ['封閉圖形的間隔','8-1',[[0,[5]],[1,[9]],[8,[48,8]],[8,[120,12]],[9,[420,21]],[9,[1260,35]]]],
+ ['直線間隔與端點','8-1',[[2,[5]],[3,[8]],[5,[120,20]],[6,[60,10]],[7,[140,10]],[56,[360,15]]]],
+ ['由物件數反推間隔','8-1',[[12,[60,6]],[11,[72,9]],[13,[84,6]],[11,[420,15]],[13,[180,11]],[13,[720,23]]]],
+ ['編號之間的距離','8-1',[[14,[2,5,10]],[15,[3,8,12]],[14,[5,16,20]],[14,[9,23,45]],[16,[17,39,65]],[14,[56,91,125]]]],
+ ['循環排列與餘數','8-2',[[17,[3]],[18,[3,12]],[18,[3,38]],[18,[4,71]],[18,[5,127]],[18,[6,294]]]],
+ ['座位排列規律','8-2',[[19,[2]],[19,[5]],[20,[12]],[20,[36]],[58,[29]],[58,[44]]]],
+ ['相連正方形','8-2',[[21,[2]],[21,[4]],[21,[9]],[22,[15]],[23,[28]],[23,[39]]]],
+ ['空心圖形','8-2',[[24,[3]],[24,[5]],[25,[12]],[25,[24]],[26,[48]],[26,[96]]]],
+ ['分類擇一・加法','8-3',[[27,[1,2,3]],[27,[3,2,4]],[27,[4,7,5]],[27,[6,5,8]],[27,[9,8,7]],[27,[12,11,9]]]],
+ ['數字排列與限制','8-3',[[28,[3,1,0]],[29,[4,1,1]],[29,[5,2,1]],[28,[5,0,0]],[28,[7,0,0]],[29,[8,8,1]]]],
+ ['兩類搭配・乘法','8-3',[[30,[1,3]],[31,[2,4]],[31,[3,5]],[33,[4,6]],[31,[7,6]],[33,[8,8]]]],
+ ['多階段組合','8-3',[[35,[2,2]],[35,[3,4]],[34,[2,3,2]],[34,[5,3,4]],[36,[5,4,3]],[36,[7,6,5]]]],
+ ['兩銳角的和不變','8-4',[[37,[30]],[37,[48]],[38,[20,15]],[38,[35,22]],[38,[24,31]],[38,[11,67]]]],
+ ['年齡差不變','8-4',[[39,[30,6]],[39,[43,12]],[40,[35,7,49]],[40,[42,13,67]],[41,[39,8,29]],[41,[54,15,48]]]],
+ ['和差求兩量','8-4',[[45,[100,20]],[46,[160,40]],[45,[680,120]],[46,[1100,240]],[47,[96,10]],[47,[248,32]]]],
+ ['移轉使兩量相等','8-4',[[48,[10,6]],[48,[18,8]],[48,[28,12]],[49,[680,320]],[50,[980,340]],[53,[760,430]]]],
+ ['移轉量反推原量','8-4',[[51,[20,3]],[52,[16,4]],[51,[56,8]],[52,[46,9]],[61,[480,70]],[61,[1200,185]]]]
+];
+const TRAINING_LEVELS=['入門','基礎','熟練','應用','進階','挑戰'];
+const trainingExisting=new Map(QUESTIONS.map((q,i)=>q.sec==='練習專區'?[JSON.stringify([q.sourceModel,q.preset]),i]:null).filter(Boolean));
+const usedTraining=new Set();
+TRAINING_GROUPS.forEach(([name,section,variants],group)=>{
+ variants.forEach(([source,preset],rank)=>{
+  const key=JSON.stringify([source,preset]);let i=trainingExisting.get(key);
+  if(i===undefined){let m=MODELS[source],g=m.generate(preset);i=QUESTIONS.length;QUESTIONS.push({...ORIGINALS[source],...g,sec:'練習專區',page:'自編',sourceModel:source,practiceSec:section,preset});}
+  const q=QUESTIONS[i];Object.assign(q,{trainingGroup:group,trainingRank:rank+1,difficulty:Math.ceil((rank+1)/2),title:TRAINING_LEVELS[rank]+'｜'+name,level:TRAINING_LEVELS[rank]});usedTraining.add(i);
+ });
+});
+if(QUESTIONS.some((q,i)=>q.sec==='練習專區'&&!usedTraining.has(i)))throw Error('訓練營原有題目未納入分組');
+const trainingOrder=()=>QUESTIONS.map((q,i)=>q.sec==='練習專區'?i:-1).filter(i=>i>=0).sort((a,b)=>QUESTIONS[a].trainingGroup-QUESTIONS[b].trainingGroup||QUESTIONS[a].trainingRank-QUESTIONS[b].trainingRank);
+function trainingStars(q){return '<span class="difficulty-stars" aria-label="難度 '+q.difficulty+' 星">'+ '★'.repeat(q.difficulty)+'<span class="difficulty-empty">'+ '☆'.repeat(3-q.difficulty)+'</span></span>';}
+function trainingGroupsMarkup(){let order=trainingOrder();return '<div class="training-guide"><b>難度說明</b><span>★ 入門、基礎</span><span>★★ 熟練、應用</span><span>★★★ 進階、挑戰</span><small>每個概念由簡到難六題，可自由選擇。</small></div>'+TRAINING_GROUPS.map(([name,sec],group)=>{const ids=order.filter(i=>QUESTIONS[i].trainingGroup===group);return '<section class="training-group"><div class="training-heading"><div><small>'+sec+'</small><h3>'+esc(name)+'</h3></div><span>已完成 '+ids.filter(completed).length+' / 6</span></div><div class="training-grid">'+ids.map(i=>{const q=QUESTIONS[i];return '<button class="training-item '+(completed(i)?'cleared':'')+'" data-quest="'+i+'"><span class="training-rank">第 '+q.trainingRank+' 題 · '+esc(q.level)+'</span>'+trainingStars(q)+'<span class="training-status">'+(completed(i)?'✓ 已過關':'開始挑戰')+'</span></button>'}).join('')+'</div></section>'}).join('')}
+
+</script><script>
+const $=id=>document.getElementById(id);
+const esc=escapeHtml;
+const roles=[
+ {id:'knight',name:'星盾騎士',desc:'勇敢觀察，穩穩解題',color:'#63b4e1',symbol:'盾',art:'<rect x="22" y="14" width="20" height="22" rx="3" fill="#cdddec"/><path d="M22 15h20v8H22z" fill="#639aca"/><path d="M30 15h4v19h-4z" fill="#7f9bb7"/><rect x="17" y="36" width="30" height="20" rx="3" fill="#648fc1"/><path d="M9 34h16v17l-8 8-8-8z" fill="#f4c56a" stroke="#e5a347"/><path d="M17 39v12m-5-6h10" stroke="#fff6c7" stroke-width="3"/><path d="M46 25h5v24h-5zM43 46h11v4H43z" fill="#e8eaf2"/>'},
+ {id:'mage',name:'月光法師',desc:'找到規律，施展智慧',color:'#b39ce8',symbol:'杖',art:'<path d="M12 29L31 4l17 25z" fill="#8e79d8"/><path d="M9 28h43v7H9z" fill="#6552ad"/><circle cx="31" cy="38" r="10" fill="#f5cda5"/><path d="M31 46L14 60h35z" fill="#8e79d8"/><path d="M52 21v38" stroke="#e1bd75" stroke-width="4"/><path d="M52 10l3 7 8 1-6 5 2 7-7-4-7 4 2-7-6-5 8-1z" fill="#ffe6a0"/>'},
+ {id:'ranger',name:'翠羽遊俠',desc:'探索世界，靈活推理',color:'#70c5a4',symbol:'弓',art:'<path d="M15 35L32 7 49 35z" fill="#408b71"/><circle cx="32" cy="34" r="12" fill="#f5cda5"/><path d="M15 32L32 13 50 32z" fill="#56a786"/><path d="M19 47h26l8 14H11z" fill="#408b71"/><path d="M52 19Q64 37 52 56M52 19v37" fill="none" stroke="#e0af6b" stroke-width="3"/><path d="M19 10l-8-6 2 14" fill="#b9e5af"/>'},
+ {id:'alchemist',name:'霞光工匠',desc:'拆解算式，組合新方法',color:'#e6a27f',symbol:'瓶',art:'<circle cx="32" cy="30" r="14" fill="#f5cda5"/><path d="M16 26c1-18 30-22 32 0z" fill="#ae684c"/><rect x="17" y="22" width="30" height="9" rx="4" fill="#d6ab72"/><circle cx="25" cy="26" r="4" fill="#b7e3e9"/><circle cx="39" cy="26" r="4" fill="#b7e3e9"/><path d="M18 45h28l6 16H12z" fill="#b9784f"/><path d="M48 34h8v9l5 11q-9 8-18 0l5-11z" fill="#a6e7c0" stroke="#d5f6dc" stroke-width="2"/>'}
+];
+const worlds=[
+ {id:'導入',name:'星光起點',sub:'暖身・學習觀察',icon:'✦',color:'#f3d28a',terrain:'start'},
+ {id:'8-1',name:'間隔森林',sub:'8-1 間隔問題',icon:'🌲',color:'#79d2ad',terrain:'forest'},
+ {id:'8-2',name:'規律城堡',sub:'8-2 數形規則',icon:'🏰',color:'#b29ced',terrain:'castle'},
+ {id:'8-3',name:'組合市集',sub:'8-3 選擇與組合',icon:'⛺',color:'#f4b77b',terrain:'market'},
+ {id:'8-4',name:'和差山谷',sub:'8-4 和差問題',icon:'⛰',color:'#80b7ef',terrain:'mountain'},
+ {id:'練習園地',name:'綜合試煉',sub:'單元綜合挑戰',icon:'⚔',color:'#ec96a9',terrain:'boss'},
+ {id:'練習專區',name:'勇者訓練營',sub:'17 類概念 · 六階難度',icon:'🏕',color:'#f1cf83',terrain:'camp'}
+];
+const roleBy=id=>roles.find(r=>r.id===id)||roles[0];
+const avatar=(id,size='')=>{let r=roleBy(id);return '<span class="avatar scene3d '+size+'" role="img" aria-label="'+r.name+'"><canvas data-scene="hero" data-role="'+r.id+'" aria-hidden="true"></canvas><svg class="scene-fallback" viewBox="0 0 64 66" role="img" aria-label="'+r.name+'"><rect x="2" y="2" width="60" height="62" rx="12" fill="'+r.color+'" opacity=".2"/>'+r.art+'</svg></span>'};
+function landscape(w){let art={
+ start:'<ellipse cx="100" cy="111" rx="73" ry="23" fill="#9cae74"/><path d="M100 14l10 28 29 1-23 18 8 29-24-17-24 17 8-29-23-18 29-1z" fill="#ffe096" stroke="#d5a951" stroke-width="3"/><path d="M15 100h170" stroke="#c1d498" stroke-width="5" stroke-linecap="round"/>',
+ forest:'<path d="M0 117Q70 88 200 117V140H0Z" fill="#376c61"/><path d="M23 111V65m48 50V54m60 65V65m45 52V57" stroke="#633d3b" stroke-width="7"/><path d="M0 82L23 24 46 82ZM39 77L71 8 103 77ZM110 85L132 35 154 85ZM151 80L176 18 201 80Z" fill="#6db593" stroke="#346f68" stroke-width="2"/><path d="M61 126q50-30 82 0" stroke="#d3b879" stroke-width="6" fill="none"/>',
+ castle:'<path d="M12 120h176" stroke="#7a769d" stroke-width="14"/><path d="M32 55h29v60H32zm107 0h29v60h-29zM60 42h80v73H60z" fill="#bbb3d9" stroke="#7c79a5" stroke-width="3"/><path d="M26 54l20-32 21 32zM133 54l20-32 21 32zM54 42L100 6l46 36z" fill="#8b79ba"/><path d="M91 115V79q9-15 18 0v36zM74 62h10v15H74zm43 0h10v15h-10z" fill="#4f537f"/><path d="M102 8v20m0-20 25 7-25 7" stroke="#f1c76b" stroke-width="3" fill="#f1c76b"/>',
+ market:'<path d="M10 121h180" stroke="#b19767" stroke-width="12"/><path d="M25 65h65v53H25zm85 0h65v53h-65z" fill="#d6a77b"/><path d="M15 65l18-32h48l18 32zm85 0 18-32h48l18 32z" fill="#ffd29a" stroke="#b96f66" stroke-width="3"/><path d="M20 65h74m12 0h72" stroke="#e18b82" stroke-width="10" stroke-dasharray="12 10"/><path d="M38 87h40m45 0h40" stroke="#7a604f" stroke-width="9"/>',
+ mountain:'<path d="M0 125L51 28l35 53 40-74 74 118z" fill="#6b9eb5" stroke="#50758e" stroke-width="3"/><path d="M51 28L32 63l19-8 18 8zM126 7l-27 52 27-14 29 15z" fill="#ecf7ff"/><path d="M0 128q45-29 98-5t102-6v23H0z" fill="#477d8c"/><path d="M80 140q25-28 55-35" fill="none" stroke="#c9ecf2" stroke-width="15"/>',
+ boss:'<path d="M8 124h184" stroke="#81617e" stroke-width="12"/><path d="M31 112V53l19-12 19 12v59zm100 0V53l19-12 19 12v59zM69 112V67h62v45z" fill="#b384a3" stroke="#856086" stroke-width="3"/><path d="M18 52l32-30 32 30zM118 52l32-30 32 30z" fill="#ed9b9e"/><path d="M88 112V88q12-17 24 0v24z" fill="#534965"/><circle cx="100" cy="29" r="12" fill="#f5cf86"/>',
+ camp:'<path d="M0 123q90-20 200 0v17H0z" fill="#658b66"/><path d="M12 111l42-70 42 70zM106 111l35-60 35 60z" fill="#d2ad71" stroke="#a2795d" stroke-width="3"/><path d="M54 70l-18 41h36zm87 7-15 34h30z" fill="#855f58"/><path d="M93 120l12-17 12 17z" fill="#f6ac57"/><path d="M105 104q-8-14 1-27q13 15-1 27" fill="#ffe0a0"/>'
+ }[w.terrain];return '<span class="landscape scene3d"><canvas data-scene="terrain" data-terrain="'+w.terrain+'" aria-hidden="true"></canvas><svg class="scene-fallback" viewBox="0 0 200 140" aria-hidden="true"><circle cx="160" cy="26" r="17" fill="#e3edfa" opacity=".65"/>'+art+'</svg></span>'}
+let idx=0,active=null,profiles=[],worldNow=null,view='profiles',message='',storageOK=true;
+const storageKey='math-rpg-v1-profiles';
+try{let saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))profiles=saved.filter(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&roles.some(r=>r.id===p.role)&&Array.isArray(p.done)).slice(0,40).map(p=>({...p,done:[...new Set(p.done.filter(n=>Number.isInteger(n)&&n>=0&&n<QUESTIONS.length))],last:Number.isInteger(p.last)&&p.last>=0&&p.last<QUESTIONS.length?p.last:null,quests:p.quests&&typeof p.quests==='object'?p.quests:{}}))}catch{storageOK=false}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(profiles))}catch{storageOK=false} }
+function idsFor(w){return QUESTIONS.map((q,i)=>q.sec===w?i:-1).filter(i=>i>=0)}
+function completed(i){return active?.done.includes(i)}
+function stats(){return {stars:active?.done.length||0,level:1+Math.floor((active?.done.length||0)/5),xp:(active?.done.length||0)*20}}
+function saveQuest(){if(!active||view!=='quest')return;active.quests[idx]={level:assessment.level,wrong:assessment.wrong,used:assessment.used,micro:assessment.micro,last:assessment.last||'',solved:assessment.solved,finalWrong:!!assessment.finalWrong,model:guideModelShown};active.last=idx;persist()}
+function switchView(v){saveQuest();stopGuideMotion();view=v;AdventureMusic.setMode(v==='quest'?'battle':'explore');window.scrollTo({top:0,behavior:'instant'});}
+function hud(){const s=stats(),r=roleBy(active.role);return (!storageOK?'<p class="storage-warning">本裝置無法儲存，請保持頁面開啟以保留進度。</p>':'')+'<section class="hud"><div class="hero-id">'+avatar(active.role)+'<div><small>'+esc(r.name)+'</small><h2>'+esc(active.name)+'</h2><span class="rank">Lv. '+s.level+' 冒險家</span></div></div><div class="hud-stat"><span class="star">★</span><strong>'+s.stars+'<small> 星星</small></strong></div><div class="xp"><div><span>EXP '+s.xp+'</span><span>下一級 '+(s.xp%100)+'/100</span></div><div class="meter"><i style="width:'+s.xp%100+'%"></i></div><small>總過關 '+s.stars+' / '+QUESTIONS.length+' 關</small></div></section>'}
+function setScreen(html){World3D.destroy();$('screen').innerHTML=html;$('nav').hidden=!active;World3D.hydrate();World3D.updateButton();}
+let chosen='knight';
+function showProfiles(){switchView('profiles');active=null;setScreen('<section class="intro"><div class="eyebrow">✦ 遊戲開始 · SELECT A HERO</div><h2>你的冒險，由你決定。</h2><p>踏入數學異世界，解開四大區域的謎題。選擇職業、收集星星，成為真正的解題勇者！</p><div class="intro-art">'+landscape(worlds[0])+landscape(worlds[2])+landscape(worlds[4])+'</div></section><section class="panel"><div class="section-heading"><h2>選擇冒險者存檔</h2><span>本裝置獨立保存・共用裝置可切換</span></div>'+(profiles.length?'<div class="profile-list">'+profiles.map(p=>'<button class="profile-card" data-profile="'+esc(p.id)+'">'+avatar(p.role)+'<span><strong>'+esc(p.name)+'</strong><small>'+roleBy(p.role).name+' · Lv.'+(1+Math.floor(p.done.length/5))+' · ★ '+p.done.length+'</small></span><b>繼續冒險</b></button>').join('')+'</div>':'<p class="muted">還沒有冒險紀錄，來建立你的第一位角色！</p>')+'<h2 class="create-title">建立新角色</h2><form id="createHero"><div class="role-grid">'+roles.map(r=>'<label class="role-card"><input type="radio" name="role" value="'+r.id+'" '+(r.id===chosen?'checked':'')+'>'+avatar(r.id,'large')+'<strong>'+r.name+'</strong><small>'+r.desc+'</small></label>').join('')+'</div><label class="name-label">冒險暱稱（不需真實姓名）<input id="heroName" maxlength="12" placeholder="例如：星星勇者" autocomplete="off"></label><button class="primary wide" type="submit">建立角色・出發！</button></form><p class="muted" id="saveNotice">'+(storageOK?'每位角色各有自己的闖關進度。同一台裝置可切換存檔，請勿填入真實姓名。':'此裝置儲存功能不可用，離開頁面後可能遺失進度。')+'</p></section>');
+ document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{active=profiles.find(p=>p.id===b.dataset.profile);showMap()});
+ $('createHero').onsubmit=e=>{e.preventDefault();if(profiles.length>=40){$('saveNotice').textContent='此裝置最多可建立40個存檔。';return}let role=document.querySelector('input[name=role]:checked')?.value||'knight',name=$('heroName').value.trim().slice(0,12)||'冒險者 '+(profiles.length+1);active={id:typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random(),name,role,done:[],last:null,quests:{}};profiles.push(active);persist();GameSound.play('travel');showMap()}}
+function recommended(){let p=active.last;if(p!==null&&!completed(p))return p;return QUESTIONS.findIndex((q,i)=>!completed(i))}
+function showMap(){if(!active)return showProfiles();switchView('map');let rec=recommended(),s=stats();setScreen(hud()+'<section class="map-header"><div><span class="eyebrow">WORLD MAP</span><h2>冒險大陸</h2><p>每個地方都有不同的數學謎題。你可以自由選擇，無須等待其他人。</p></div><button class="primary" id="resume">'+(rec>=0?'繼續我的冒險':'全部通關！再挑戰')+'</button></section><section class="world-overview"><div class="world-overview-top"><div><strong>浮空群島 · 3D 世界</strong><small>點擊島嶼或主題名稱進入關卡；左右拖曳或旋轉按鈕可轉動地圖。</small></div><div class="camera-controls"><button id="rotateWest">向左旋轉</button><button id="rotateEast">向右旋轉</button></div></div><div class="map-3d scene3d"><canvas data-scene="map" role="img" aria-label="七個立體冒險區域，可點擊島嶼或拖曳旋轉"></canvas><div class="map-island-controls" aria-label="浮空群島主題入口">'+worlds.map((w,i)=>'<button type="button" data-island="'+i+'" aria-label="前往 '+esc(w.name)+'">'+esc(w.name)+'</button>').join('')+'</div><div class="scene-fallback">七座冒險島嶼，請從下方選擇關卡。</div></div></section><section class="world-grid">'+worlds.map((w,i)=>{let ids=idsFor(w.id),n=ids.filter(completed).length;return '<button class="world-card" style="--world:'+w.color+'" data-world="'+w.id+'"><div class="world-art">'+landscape(w)+'<span class="world-label">'+(n===ids.length?'★ 已完成':'區域 '+(i+1))+'</span></div><div class="world-body"><span class="world-sub">'+esc(w.sub)+'</span><h3>'+w.icon+' '+w.name+'</h3><div class="world-progress"><div class="meter"><i style="width:'+n/ids.length*100+'%"></i></div><b>'+n+'/'+ids.length+'</b></div></div></button>'}).join('')+'</section>');$('rotateWest').onclick=()=>World3D.rotate(-.30);$('rotateEast').onclick=()=>World3D.rotate(.30);$('resume').onclick=()=>openQuest(rec>=0?rec:0);document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>showWorld(b.dataset.world));document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>showWorld(worlds[+b.dataset.island].id))}
+function showWorld(id){switchView('world');worldNow=id;let w=worlds.find(x=>x.id===id),ids=idsFor(id);setScreen(hud()+'<div class="crumb"><button id="backMap">返回冒險地圖</button><span>'+w.name+'</span></div><section class="world-banner" style="--world:'+w.color+'">'+landscape(w)+'<div><small>'+w.sub+'</small><h2>'+w.name+'</h2><p>挑戰每個數學任務，收集智慧星星。</p><b>已完成 '+ids.filter(completed).length+' / '+ids.length+' 關</b></div></section>'+(id==='練習專區'?trainingGroupsMarkup():'<div class="quest-list">'+ids.map((i,j)=>'<button class="quest-item '+(completed(i)?'cleared':'')+'" data-quest="'+i+'"><span class="quest-num">'+(completed(i)?'★':String(j+1).padStart(2,'0'))+'</span><span><strong>'+esc(QUESTIONS[i].title)+'</strong><small>'+esc(MODELS[sourceFor(i)].concept)+'</small></span><span class="quest-status">'+(completed(i)?'已過關':'挑戰')+'</span></button>').join('')+'</div>'));$('backMap').onclick=showMap;document.querySelectorAll('[data-quest]').forEach(b=>b.onclick=()=>openQuest(+b.dataset.quest))}
+function loadQuest(i){idx=i;values=defaultValues(i).slice();custom=true;Object.assign(QUESTIONS[i],currentModel().generate(values));let p=active.quests[i];assessment={wrong:p?.wrong||0,level:p?.level||0,solved:!!p?.solved,last:p?.last||'',used:p?.used||0,micro:p?.micro||{},finalWrong:!!p?.finalWrong};guideModelShown=!!p?.model;active.last=i;persist()}
+function openQuest(i){switchView('quest');loadQuest(i);message='';renderQuest()}
+function refreshGuideStages(){saveQuest();document.querySelectorAll('[data-stage]').forEach(e=>{let l=+e.dataset.stage;e.classList.toggle('passed',l>=4?assessment.solved:!!assessment.micro[l]?.passed)})}
+function renderQuest(){stopGuideMotion();const q=QUESTIONS[idx],w=worlds.find(w=>w.id===q.sec),l=assessment.level,solved=assessment.solved,already=completed(idx);
+ const guide=l>0?'<div class="guide-stages">'+['觀察','找規律','列算式','驗算','觀念統整'].map((t,i)=>'<button data-stage="'+(i+1)+'" class="'+(i+1===l?'selected':'')+' '+((i===3?solved:i===4?solved:assessment.micro[i+1]?.passed)?'passed':'')+'"><b>'+(i+1)+'</b> '+t+'</button>').join('')+'</div>'+(l===5?questSummary(q,solved):'<div class="guideClue"><strong>'+esc(guidePictureTitle(q,l))+'</strong><p>'+esc(l===4?'重新檢查你的想法，必要時可以查看解法。':guideClue(q,l))+'</p></div><div class="guideVisual"><div class="motion-controls"><button id="replayMotion">▶ 重播動畫</button><button id="stopMotion">停止動畫</button><span id="motionStatus" class="muted"></span></div><div class="guide-artwork">'+guideDiagram(q,l,l===4&&assessment.finalWrong?[0]:assessment.micro[l]?.wrong||[])+'</div></div>'+stepPracticeMarkup(q,l)+(l===4?'<button id="modelBtn">'+(guideModelShown?'收起完整解法':'查看完整解法')+'</button>'+(guideModelShown?'<div class="solution"><p>'+esc(q.steps)+'</p><strong>'+esc(q.answer)+'</strong><p>'+esc(q.alternate||'')+'</p></div>':''):''))+'<div class="actions"><button id="prevHint" '+(l===1?'disabled':'')+'>上一個提示</button><button id="nextHint" '+(l===5?'disabled':'')+'>下一個提示</button></div>':'';
+ setScreen(hud()+'<div class="crumb"><button id="backWorld">返回 '+w.name+'</button><span>任務 '+(idx+1)+' / '+QUESTIONS.length+'</span></div><div class="battle"><aside class="companion"><div class="companion-scene">'+landscape(w)+avatar(active.role,'large')+'</div>'+'<h3>'+esc(active.name)+'</h3><small>'+roleBy(active.role).name+'</small><div class="speech">別擔心！我們一起解開這個謎題。需要時，使用提示道具。</div><div class="battle-badge">'+(already?'★ 已取得智慧星星':'✦ 智慧星星等待解鎖')+'</div></aside><section class="quest-panel"><div class="quest-top"><span class="tag">'+esc(w.name)+'</span><span class="tag">'+(already?'已通關・可再練習':'探索中')+'</span>'+(q.difficulty?trainingStars(q):'')+'</div><h2>'+esc(q.title)+'</h2><p class="question-text">'+esc(q.question)+'</p><div class="concept">'+esc(currentModel().concept)+'</div>'+(!l?'<div class="initial-diagram"><div class="guide-artwork">'+guideDiagram(q,1)+'</div></div><button class="hint-btn" id="openHint">✦ 使用提示道具・逐步動畫</button>':guide)+'<form id="answerForm" class="answer-form"><label for="answerEntry">終點挑戰｜填入整題答案</label><div class="checkRow"><input id="answerEntry" autocomplete="off" placeholder="'+(q.check?.length>1?'多個答案請用逗號分隔':'輸入數字或文字答案')+'" value="'+esc(assessment.last)+'" '+(solved?'disabled':'')+'><button class="primary" '+(solved?'disabled':'')+'>提交答案</button></div></form><div id="feedback" role="status" class="'+(solved?'success':message?'retry':'')+'">'+esc(solved?'答對了！你的努力讓智慧星星亮起來。':message)+'</div>'+(solved?'<div class="reward"><span>★</span><div><strong>任務完成！</strong><p>已獲得此關的星星，勇敢挑戰下一題吧！</p></div><button id="nextQuest" class="primary">'+((q.sec==='練習專區'?trainingOrder().at(-1)!==idx:idx<QUESTIONS.length-1)?'下一關':'返回地圖')+'</button><button id="replayQuest">再挑戰此關</button></div>':'')+'<p class="muted stats-line" id="assessmentStats">嘗試 '+assessment.wrong+' 次｜可不限次重試</p></section></div>');
+ $('backWorld').onclick=()=>showWorld(q.sec);
+ if($('openHint'))$('openHint').onclick=()=>{assessment.level=1;assessment.used=1;saveQuest();renderQuest()};
+ if(l){document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{assessment.level=+b.dataset.stage;assessment.used=Math.max(assessment.used,assessment.level);saveQuest();renderQuest()});$('prevHint').onclick=()=>{assessment.level--;saveQuest();renderQuest()};$('nextHint').onclick=()=>{assessment.level++;assessment.used=Math.max(assessment.used,assessment.level);saveQuest();renderQuest()};if($('modelBtn'))$('modelBtn').onclick=()=>{guideModelShown=!guideModelShown;saveQuest();renderQuest()};if(l<5){bindStepPractice(q,l);bindGuideMotion(q,l);}const micro=$('microForm');if(micro){const old=micro.oninput;micro.oninput=e=>{old?.(e);saveQuest()}}}
+ $('answerEntry').oninput=()=>{assessment.last=$('answerEntry').value;saveQuest()};
+ $('answerForm').onsubmit=e=>{e.preventDefault();let input=$('answerEntry').value.trim();if(!input){$('feedback').textContent='先填入答案，再提交挑戰。';return}assessment.last=input;if(correctFor(q,input)){GameSound.play(completed(idx)?'correct':'win');assessment.solved=true;assessment.level=5;assessment.finalWrong=false;if(!completed(idx))active.done.push(idx);message='';saveQuest();renderQuest();$('feedback').scrollIntoView({block:'nearest'})}else{GameSound.play('retry');assessment.wrong++;message='還差一點點！使用提示再想想看，不會扣除星星。';if(!assessment.level)assessment.level=1;else if(assessment.level<4)assessment.level++;else {assessment.level=4;assessment.finalWrong=true;}assessment.used=Math.max(assessment.used,assessment.level);saveQuest();renderQuest();document.querySelector('.guideClue')?.scrollIntoView({block:'nearest'})}};
+ if($('replayQuest'))$('replayQuest').onclick=()=>{assessment={wrong:0,level:0,solved:false,last:'',used:0,micro:{}};guideModelShown=false;message='';saveQuest();renderQuest()};
+ if($('nextQuest'))$('nextQuest').onclick=()=>{if(q.sec==='練習專區'){const order=trainingOrder(),n=order[order.indexOf(idx)+1];if(n!==undefined)openQuest(n);else showMap()}else if(idx<QUESTIONS.length-1)openQuest(idx+1);else showMap()}
+}
+function showBook(){switchView('book');setScreen(hud()+'<div class="crumb"><button id="backMap">返回冒險地圖</button></div><h2>智慧圖鑑</h2><div class="book-grid">'+Object.entries(CONCEPTS).map(([key,items])=>'<section class="panel"><h3>'+worlds.find(w=>w.id===key).name+'</h3>'+items.map(([title,rule,example,i])=>'<details><summary>'+esc(title)+'</summary><p>'+esc(rule)+'</p><p class="muted">'+esc(example)+'</p><button data-bookquest="'+i+'">練習相關任務</button></details>').join('')+'</section>').join('')+'</div>');$('backMap').onclick=showMap;document.querySelectorAll('[data-bookquest]').forEach(b=>b.onclick=()=>openQuest(+b.dataset.bookquest))}
+$('motion3dToggle').onclick=()=>World3D.toggle();$('soundToggle').onclick=()=>GameSound.toggle();GameSound.update();$('musicToggle').onclick=()=>AdventureMusic.toggle();AdventureMusic.update();$('mapNav').onclick=showMap;$('bookNav').onclick=showBook;$('switchNav').onclick=showProfiles;showProfiles();
+
+</script></body></html>
