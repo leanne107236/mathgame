@@ -37,7 +37,7 @@
 ## 🚀 如何執行與部署
 
 ### 🌍 線上直接遊玩
-前往本專案的 **GitHub Pages** 部署網址即可開始（建議可將實際遊玩網址貼在此處）。
+前往本專案的 **GitHub Pages** 部署網址即可開啟 (https://mathgame-tawny.vercel.app/)）。
 
 ### 💻 本地端測試執行
 1. 下載或 Clone 本專案至電腦。
